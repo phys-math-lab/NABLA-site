@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 <a class="skip" href="#main-b">本文へスキップ</a>
 <header style="position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.78); backdrop-filter: blur(14px)">
 <nav aria-label="サイト" style="max-width: 1160px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px">
-<a class="navlink" href="https://phys-math-lab.github.io/rikou-enshushitsu/" style="display: flex; align-items: center; gap: 10px; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.04em">
+<a class="navlink" id="nabla-logo" href="./" style="display: flex; align-items: center; gap: 10px; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.04em">
 <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>
 NABLA</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-size: 15px; font-weight: 500">
@@ -338,6 +338,42 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Scro
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupMotion);
 else setupMotion();
+})();
+</script>
+<div id="egg" role="dialog" aria-modal="true" aria-label="隠しコマンド" hidden style="position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center; cursor: zoom-out">
+<img id="egg-img" src="assets/img/egg.jpg" alt="NABLAの中の人" style="max-width: 92vw; max-height: 92vh; width: auto; height: auto; object-fit: contain; box-shadow: 0 0 80px rgba(34,211,238,0.35)">
+<button type="button" id="egg-close" aria-label="閉じる" style="position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #161A1F; color: #E8ECF0; font-size: 22px; cursor: pointer">×</button>
+</div>
+<script>
+(function () {
+  // 隠しコマンド：左上の NABLA を素早く5回押すと写真が出る（1回だけなら通常どおり移動）
+  var logo = document.getElementById('nabla-logo'), egg = document.getElementById('egg'), img = document.getElementById('egg-img');
+  if (!logo || !egg) return;
+  var count = 0, timer = null, lastFocus = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function open() {
+    lastFocus = document.activeElement;
+    egg.hidden = false;
+    document.getElementById('egg-close').focus();
+    if (window.gsap && !reduce) {
+      gsap.fromTo(egg, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 });
+      gsap.fromTo(img, { scale: 0.6, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.7, ease: 'back.out(1.6)' });
+    }
+  }
+  function close() {
+    egg.hidden = true;
+    if (lastFocus) lastFocus.focus();
+  }
+  logo.addEventListener('click', function (e) {
+    e.preventDefault();
+    count++;
+    clearTimeout(timer);
+    if (count >= 5) { count = 0; open(); return; }
+    var href = logo.getAttribute('href');
+    timer = setTimeout(function () { if (count === 1) location.href = href; count = 0; }, 450);
+  });
+  egg.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !egg.hidden) close(); });
 })();
 </script>
 </body>
