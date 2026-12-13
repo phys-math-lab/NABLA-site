@@ -448,6 +448,25 @@
   };
 
 
+  function playAt(v, t) {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-id') + '?autoplay=1&rel=0' + (t ? '&start=' + t : '');
+    f.title = v.getAttribute('data-title');
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.setAttribute('style', 'position: absolute; inset: 0; width: 100%; height: 100%; border: 0');
+    v.replaceChildren(f);
+    return f;
+  }
+  function mountJumps() {
+    var js = document.querySelectorAll('.yt-jump[data-id]');
+    for (var i = 0; i < js.length; i++) js[i].addEventListener('click', function (e) {
+      var b = e.currentTarget, v = document.querySelector('.yt[data-id="' + b.getAttribute('data-id') + '"]');
+      if (!v) return;
+      playAt(v, +b.getAttribute('data-t'));
+      v.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    });
+  }
   function mountVideos() {
     var vs = document.querySelectorAll('.yt[data-id]');
     for (var i = 0; i < vs.length; i++) (function (v) {
@@ -471,6 +490,6 @@
       if (SIMS[name] && !f.dataset.ready) { f.dataset.ready = '1'; try { SIMS[name](f); } catch (e) { f.querySelector('.sim-stage').textContent = 'シミュレーターを表示できませんでした。'; if (window.console) console.error(e); } }
     }
   }
-  function start() { mount(); mountVideos(); }
+  function start() { mount(); mountVideos(); mountJumps(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
