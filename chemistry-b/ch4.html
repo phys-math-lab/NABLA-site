@@ -87,6 +87,34 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 .yt button:hover .yt-play{background:#FFFFFF}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
+<style>
+.mech{margin:22px 0 30px;padding:18px 18px 16px;background:#05080B}
+.mech figcaption{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.mech-title{font-weight:700;font-size:17px;color:#FFFFFF}
+.mech-cap{font-size:14px;line-height:1.7;color:#A9B3BE;margin:0}
+.mech-stage canvas{display:block;width:100%;height:clamp(200px,42vw,360px);background:radial-gradient(ellipse at 50% 40%,#101A22 0%,#05080B 75%);touch-action:none;cursor:grab}
+.mech-stage canvas.dragging{cursor:grabbing}
+.mech-stage canvas:focus-visible{outline:2px solid #3FB0DC;outline-offset:-2px}
+.mech-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.mech-row-sub{margin-top:10px;font-size:14px;color:#C3CBD4}
+.mech-btn,.mech-step{font:inherit;font-size:14px;color:#C3CBD4;background:#161A1F;border:0;padding:8px 14px;min-height:36px;cursor:pointer}
+.mech-btn:hover:not(:disabled),.mech-step:hover{color:#FFFFFF}
+.mech-btn:disabled{opacity:.4;cursor:default}
+.mech-btn[aria-pressed=true]{background:#3FB0DC;color:#05080B;font-weight:700}
+.mech-play{background:#E8ECF0;color:#05080B;font-weight:700}
+.mech-play:hover:not(:disabled){background:#FFFFFF;color:#05080B}
+.mech-opt{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:#C3CBD4}
+.mech-opt input{accent-color:#3FB0DC;width:17px;height:17px;margin:0}
+.mech-opt select{font:inherit;font-size:14px;color:#E8ECF0;background:#161A1F;border:0;padding:6px 8px}
+.mech-seek{width:100%;margin:12px 0 4px;accent-color:#3FB0DC}
+.mech-steps{display:flex;flex-wrap:wrap;gap:6px}
+.mech-step[aria-current=true]{background:#0F2A38;color:#FFFFFF;box-shadow:inset 0 -2px 0 #3FB0DC}
+.mech-explain{margin-top:12px;padding:12px 14px;background:#0B131B}
+.mech-explain p{margin:0}
+.mech-explain-title{font-weight:700;font-size:15px;color:#FFFFFF}
+.mech-explain-text{margin-top:4px !important;font-size:15px;line-height:1.8;color:#C3CBD4}
+.mech-hint{margin:10px 0 0;font-size:13px;color:#8A95A2}
+</style>
 </head>
 <body>
 <div style="width: 100%; box-sizing: border-box; background: #000000; color: #E8ECF0; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif; font-size: 16px; line-height: 1.75">
@@ -129,7 +157,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 <li>求核種が電子不足の炭素を攻撃する</li>
 <li>SN2 と SN1 の2種類</li>
 </ul>
-</div></section><section id="s4-2" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">SN2反応のしくみ</h2><figure class="fig" style="max-width: 600px"><svg viewBox="0 0 640 210" role="img" aria-label="2-クロロブタンに臭化物イオンが真裏から攻撃して、立体配置が反転した2-ブロモブタンができる反応式" style="display: block; width: 100%; height: auto"><svg x='65.0' y='0' version='1.1' baseProfile='full'
+</div></section><section id="s4-2" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">SN2反応のしくみ</h2><figure class="mech" data-mech="sn2"><figcaption><span class="mech-title">動かして確かめる：SN2 反応とワルデン反転</span><span class="mech-cap">2-クロロブタンに Br⁻ が真裏から攻撃します。3つの基が反転する瞬間を回して見ましょう。</span></figcaption><div class="mech-stage"></div><div class="mech-controls"></div><noscript><p class="mech-cap">この模型を動かすには JavaScript を有効にしてください。</p></noscript></figure><figure class="fig" style="max-width: 600px"><svg viewBox="0 0 640 210" role="img" aria-label="2-クロロブタンに臭化物イオンが真裏から攻撃して、立体配置が反転した2-ブロモブタンができる反応式" style="display: block; width: 100%; height: auto"><svg x='65.0' y='0' version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -496,7 +524,7 @@ L 46.0 21.2
 <li>第1級の炭素を攻撃（経路 a）</li>
 <li>理由は立体効果</li>
 </ul>
-</div></section><section id="s4-5" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.5</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">SN1反応</h2><figure class="fig" style="max-width: 680px"><svg viewBox="0 0 700 210" role="img" aria-label="第3級の臭化アルキルから臭化物イオンが抜けて平面のカルボカチオンができ、水が上下から攻撃する反応式" style="display: block; width: 100%; height: auto"><svg x='15.0' y='0' version='1.1' baseProfile='full'
+</div></section><section id="s4-5" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.5</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">SN1反応</h2><figure class="mech" data-mech="sn1"><figcaption><span class="mech-title">動かして確かめる：SN1 反応</span><span class="mech-cap">X が先に抜けて平面のカルボカチオンができ、あとから水が付きます。</span></figcaption><div class="mech-stage"></div><div class="mech-controls"></div><noscript><p class="mech-cap">この模型を動かすには JavaScript を有効にしてください。</p></noscript></figure><figure class="fig" style="max-width: 680px"><svg viewBox="0 0 700 210" role="img" aria-label="第3級の臭化アルキルから臭化物イオンが抜けて平面のカルボカチオンができ、水が上下から攻撃する反応式" style="display: block; width: 100%; height: auto"><svg x='15.0' y='0' version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -697,7 +725,7 @@ L 103.3 91.1
 <li>6つのπ電子が環全体に広がる＝芳香族性</li>
 <li>付加すると芳香族性が壊れる</li>
 </ul>
-</div></section><section id="s4-10" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.10</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">臭素化のしくみ</h2><figure class="fig" style="max-width: 680px"><svg viewBox="0 0 700 220" role="img" aria-label="ベンゼンが臭化鉄で活性化された臭素と反応し、陽イオン中間体を経てブロモベンゼンになる反応式" style="display: block; width: 100%; height: auto"><svg x='-15.0' y='0' version='1.1' baseProfile='full'
+</div></section><section id="s4-10" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.10</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">臭素化のしくみ</h2><figure class="mech" data-mech="brom"><figcaption><span class="mech-title">動かして確かめる：ベンゼンの臭素化</span><span class="mech-cap">中間体から H⁺ が抜けて、芳香族性が戻るところに注目。</span></figcaption><div class="mech-stage"></div><div class="mech-controls"></div><noscript><p class="mech-cap">この模型を動かすには JavaScript を有効にしてください。</p></noscript></figure><figure class="fig" style="max-width: 680px"><svg viewBox="0 0 700 220" role="img" aria-label="ベンゼンが臭化鉄で活性化された臭素と反応し、陽イオン中間体を経てブロモベンゼンになる反応式" style="display: block; width: 100%; height: auto"><svg x='-15.0' y='0' version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -898,7 +926,7 @@ L 145.4 124.1
 <li>置換の道は山が低く谷が深い</li>
 <li>FeBr₃ は触媒として元に戻る</li>
 </ul>
-</div></section><section id="s4-11" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.11</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">ニトロ化</h2><p>同じしくみで、ニトロ化も起こります。濃硝酸と濃硫酸を混ぜると、より強い酸である硫酸から硝酸が水素イオンを受け取り、水が抜けて、ニトロニウムイオンができます。これが求電子種となってベンゼンを攻撃し、水素イオンが抜けて、ニトロベンゼンができます。</p>
+</div></section><section id="s4-11" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.11</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">ニトロ化</h2><figure class="mech" data-mech="nitr"><figcaption><span class="mech-title">動かして確かめる：ベンゼンのニトロ化</span><span class="mech-cap">求電子種が NO₂⁺ に変わるだけで、流れは臭素化と同じです。</span></figcaption><div class="mech-stage"></div><div class="mech-controls"></div><noscript><p class="mech-cap">この模型を動かすには JavaScript を有効にしてください。</p></noscript></figure><p>同じしくみで、ニトロ化も起こります。濃硝酸と濃硫酸を混ぜると、より強い酸である硫酸から硝酸が水素イオンを受け取り、水が抜けて、ニトロニウムイオンができます。これが求電子種となってベンゼンを攻撃し、水素イオンが抜けて、ニトロベンゼンができます。</p>
 <div class="point">
 <p class="point-title">ポイント</p>
 <ul>
@@ -940,7 +968,7 @@ L 145.4 124.1
 <li>手土産（非共有電子対）を持っている → オルト・パラ</li>
 <li>O・N に引っ張られている → メタ</li>
 </ul>
-</div></section><section id="s4-14" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.14</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">共鳴構造式で導く</h2><figure class="fig" style="max-width: 640px"><svg viewBox="0 0 660 440" role="img" aria-label="メトキシベンゼンでは負電荷が、ニトロベンゼンでは正電荷が、オルト位とパラ位に現れる共鳴構造式" style="display: block; width: 100%; height: auto"><text x="20" y="22" fill="#E8ECF0" font-family="'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif" font-size="14" text-anchor="start" dominant-baseline="middle" font-weight="700">メトキシ基：O の非共有電子対が環に流れ込む → オルト・パラに −</text><svg x='10' y='34' version='1.1' baseProfile='full'
+</div></section><section id="s4-14" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.14</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">共鳴構造式で導く</h2><figure class="mech" data-mech="anisole"><figcaption><span class="mech-title">動かして確かめる：メトキシベンゼンのニトロ化（パラ位）</span><span class="mech-cap">OCH₃ の向かい側（パラ位）に NO₂ が入る経路です。</span></figcaption><div class="mech-stage"></div><div class="mech-controls"></div><noscript><p class="mech-cap">この模型を動かすには JavaScript を有効にしてください。</p></noscript></figure><figure class="fig" style="max-width: 640px"><svg viewBox="0 0 660 440" role="img" aria-label="メトキシベンゼンでは負電荷が、ニトロベンゼンでは正電荷が、オルト位とパラ位に現れる共鳴構造式" style="display: block; width: 100%; height: auto"><text x="20" y="22" fill="#E8ECF0" font-family="'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif" font-size="14" text-anchor="start" dominant-baseline="middle" font-weight="700">メトキシ基：O の非共有電子対が環に流れ込む → オルト・パラに −</text><svg x='10' y='34' version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1858,5 +1886,6 @@ L 155.7 81.2
 <footer style="border-top: 1px solid #1A1D22"><div style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; font-size: 14px; color: #A9B3BE"><span style="display: flex; align-items: center; gap: 8px; color: #E8ECF0; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.04em"><svg width="20" height="20" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</span><span style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="../index.html#about-b" style="color: #A9B3BE">NABLAについて</a><a href="../index.html#operator-b" style="color: #A9B3BE">運営者情報</a><a href="../index.html#contact-b" style="color: #A9B3BE">お問い合わせ</a><a href="../index.html#privacy-b" style="color: #A9B3BE">プライバシーポリシー</a></span><span>学生が自主的に運営する非公式の学習サイト</span></div></footer>
 </div>
 <script src="../assets/js/nabla-sims.js" defer></script>
+<script src="../assets/js/nabla-mech.js" defer></script>
 </body>
 </html>
