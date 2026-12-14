@@ -55,14 +55,20 @@
       'm -134 -67 0;a -55 0 0;b 75 0 0;h 130 56 34;x 112 -94 -30',
       'm -137 17 0;a -20 17 0;b 95 17 0;h 167 65 32;x -20 -91 0']);
 
-  var h2 = add('h2', 'a C -57 0;b C 57 0;r R¹ -141 -69;s R³ -141 69;t R² 141 -69;u R⁴ 141 69;h H -39 77 121;i H 39 77 121', [
-    ['触媒の表面に吸着', 'アルケンは面を触媒の表面（緑の板）に向けて張り付きます。H 原子は表面の上にいます。', 'a=b a-r a-s b-t b-u h-i'],
-    ['H が同じ側から近づく', 'H–H 結合が切れ、2つの H が表面の側（同じ面）から近づきます。', 'a=b a-r a-s b-t b-u', 'h -58 22 111;i 58 22 111'],
-    ['シス付加の生成物', '2つの H が同じ側に付き、C=C は C–C に変わります。生成物は表面から離れていきます。', 'a-b a-r a-s b-t b-u a@h b@i', 'h -83 0 87;i 83 0 87;r -107 -75 -41;s -107 75 -41;t 107 -75 -41;u 107 75 -41']
-  ], ['a -110 0 0;b -8 0 0;r -183 -70 -10;s -183 70 10;t 65 -70 -10;u 65 70 10;h 155 -10 75;i 224 -10 75',
-      'a -55 4 0;b 55 4 0;r -137 -20 -65;s -113 82 65;t 137 -20 -65;u 113 82 65;h -80 -90 49;i 80 -90 49',
-      'a -55 -10 0;b 55 -10 0;r -151 36 -74;s -100 98 74;t 151 36 -74;u 100 98 74;h -112 -104 0;i 112 -104 0']);
-  h2.surface = true;
+  // 水素の付加：図3-10（H₂ の吸着と H–H 結合の切断）・図3-11（アルケンが面を向けて吸着し、表面の側から H が付く）
+  // 触媒の表面は y = 110 の水平な板。アルケンの面は表面と平行（x–z 面）に置く
+  var OFF = 'a 900 0;b 900 0;r 900 0;s 900 0;t 900 0;u 900 0';
+  var ALK_UP = 'a -36 -110 0;b 36 -110 0;r -82 -112 -66;t 82 -112 -66;s -76 -110 58;u 76 -110 58';
+  var h2 = add('h2', 'a C -36 -110;b C 36 -110;r CH₃ -82 -112 -66;t CH₃ 82 -112 -66;s H -76 -110 58;u H 76 -110 58;h H -22 -40;i H 22 -40', [
+    ['水素分子が近づく', 'H₂ が触媒（Pd・Pt・Ni）の表面に近づきます。', 'h-i', OFF],
+    ['吸着して H–H 結合が弱まる', 'H₂ が表面に吸着すると、金属とのやりとりで H–H 結合が弱まり、切れかけます（破線）。', 'h~i', 'h -24 96 0;i 24 96 0'],
+    ['H 原子が表面に結合', 'H–H 結合が切れ、2つの H 原子がそれぞれ表面に結合します。そこへアルケンが近づきます。', 'a=b a-r a-s b-t b-u', ALK_UP + ';h -40 96 0;i 40 96 0'],
+    ['アルケンが面を向けて吸着', 'アルケンは平らな面（C=C とまわりの4つの原子がのる面）を表面に向けて、寝かせた形で吸着します。', 'a=b a-r a-s b-t b-u', 'a -36 40 0;b 36 40 0;r -82 38 -66;t 82 38 -66;s -76 40 58;u 76 40 58'],
+    ['H が表面の側から付く', 'H は表面の上にしかいないので、2つとも下（表面の側）から炭素に近づきます。', 'a=b a-r a-s b-t b-u a~h b~i', 'h -38 78 0;i 38 78 0'],
+    ['シス付加の生成物', '2つの H が同じ側に付き、C=C は C–C に変わります。まわりの基は上に反り、生成物は表面から離れていきます。', 'a-b a-r a-s b-t b-u a-h b-i', 'a -38 -30 0;b 38 -30 0;h -46 14 0;i 46 14 0;r -86 -60 -60;t 86 -60 -60;s -80 -58 60;u 80 -58 60']
+  ]);
+  h2.surface = { y: 110, x: 240, z: 92, t: 26 };
+  h2.tilt = [-26, 18];
 
   add('grignard', 'a C -45 0;o O 66 0;r CH₃ -107 -76;s H -107 76;n C₂H₅ -13 61 130;g MgI 106 91 123;h H 159 -75;w OH₂⁺ 252 -75', [
     ['カルボニル炭素を攻撃', 'C–Mg 結合の電子対（エチル基の炭素）が δ+ の炭素へ、C=O のπ電子対が酸素へ移ります。', 'a=o a-r a-s n-g', 'h 900 0;w 900 0', 'n:g>a a:o>o'],
@@ -96,9 +102,9 @@
       ['求電子種への攻撃', '環のπ電子対が求電子種へ向かいます。' + (sub === 'Br' ? 'FeBr₃ で分極した臭素を Br⁺ として示しています（FeBr₃ は Br⁻ を受け取って FeBr₄⁻ になります）。' : 'ニトロニウムイオン NO₂⁺ が求電子種です。'), ring + ' a-h', '', 'a:b>n'],
       ['陽イオン中間体', 'H と ' + sub + ' が同じ炭素に付き、芳香族性が失われます。正電荷は環の3つの炭素に分散します（共鳴構造の1つを表示）。', 'a-b b-c c=d d-e e=f f-a a-h a@n', 'b 70 -40 0 C⁺;a 0 -80 18;n 19 -112 78 ' + sub + ';h -28 -124 -45', 'w>h a:h>a:b'],
       ['芳香族性が戻る', 'H⁺ が抜けると、π結合が戻って環がつながり直します。付加ではなく置換が起こります。' + (sub === 'Br' ? '抜けた H⁺ は HBr になり、FeBr₃ は元に戻ります（触媒）。' : '') + (anisole ? '図はパラ位での置換です。' : ''), ring + ' a-n', 'a 0 -80;b 70 -40 0 C;n 0 -161;h 900 0;w -184 -73 0 ' + baseH]
-    ].map(function (s) { s[2] += anisole ? ' d-m' : ''; return s; });
+    ].map(function (s) { s[2] += anisole ? ' d-m m-k' : ''; return s; });
     var poses = anisole ? null : ['n 99 -114 49;h -44 -127 0;w -192 87 -18', 'n 42 -142 60;h -52 -140 -50;w -174 73 -16', 'n 0 -144 0;w 161 69 0'];
-    var r = add(id, 'a C 0 -80;b C 70 -40;c C 70 40;d C 0 80;e C -70 40;f C -70 -40;n ' + sub + '⁺ 106 -105 117;h H -24 -136;w ' + base + ' -184 -73' + (anisole ? ';m OCH₃ 0 150' : ''), steps, poses);
+    var r = add(id, 'a C 0 -80;b C 70 -40;c C 70 40;d C 0 80;e C -70 40;f C -70 -40;n ' + sub + '⁺ 106 -105 117;h H -24 -136;w ' + base + ' -184 -73' + (anisole ? ';m O 0 140;k CH₃ 64 170' : ''), steps, poses);
     if (anisole) r.view.forEach(function (f) { for (var k in f.atoms) { var a = f.atoms[k]; if (a.x < 800) { a.x = -a.x; a.y = -a.y * 0.87; } } });
   }
   aromatic('brom', 'Br', false, 'FeBr₄⁻', 'HBr');
@@ -130,7 +136,8 @@
     cv.setAttribute('aria-label', (fig.querySelector('.mech-title') || {}).textContent + 'の反応機構の模型。ドラッグや矢印キーで回せます。');
     stage.appendChild(cv);
     var ctx = cv.getContext('2d');
-    var st = { time: 0, playing: false, clock: null, raf: 0, three: true, rot: new DOMMatrix(), zoom: 1, arrows: true, wedges: true };
+    var home = function () { return item.tilt ? new DOMMatrix().rotateAxisAngle(1, 0, 0, item.tilt[0]).multiply(new DOMMatrix().rotateAxisAngle(0, 1, 0, item.tilt[1])) : new DOMMatrix(); };
+    var st = { time: 0, playing: false, clock: null, raf: 0, three: true, rot: home(), zoom: 1, arrows: true, wedges: true };
     var N = item.frames.length;
 
     // ---- controls
@@ -164,7 +171,7 @@
     function setMode(three) { st.three = three; b3.setAttribute('aria-pressed', String(three)); b2.setAttribute('aria-pressed', String(!three)); bFlip.disabled = bHome.disabled = !three; wedgeOpt.style.display = three ? '' : 'none'; draw(); }
     b3.onclick = function () { setMode(true); }; b2.onclick = function () { setMode(false); };
     bFlip.onclick = function () { turn(0, 1, 0, Math.PI); draw(); };
-    bHome.onclick = function () { st.rot = new DOMMatrix(); draw(); };
+    bHome.onclick = function () { st.rot = home(); draw(); };
     bPrev.onclick = function () { jump(Math.ceil(st.time) - 1); };
     bNext.onclick = function () { jump(Math.floor(st.time) + 1); };
     bReset.onclick = function () { jump(0); };
@@ -321,11 +328,41 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h);
       ctx.setTransform(sc, 0, 0, sc, w / 2, h / 2);
       var at = points(fa, fb, t);
-      if (item.surface && idx < N - 1) {
-        var cs = st.three ? [[-190, -106, -72], [132, -106, -72], [80, 112, -8], [-242, 112, -8]] : [[-178, -115, 143], [178, -115, 143], [178, 130, 143], [-178, 130, 143]];
-        var pan = cs.map(function (c) { return project({ x: c[0], y: c[1], z: c[2] }); });
-        ctx.beginPath(); pan.forEach(function (p, i) { if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }); ctx.closePath();
-        ctx.fillStyle = 'rgba(78,140,112,' + (idx === N - 2 ? 0.55 * (1 - t) : 0.55) + ')'; ctx.fill();
+      var slabAfter = null;
+      if (item.surface) {
+        var S = item.surface, X = S.x, Y = S.y, Z = st.three ? S.z : 0.5, T = S.t;   // 平面では横から見た板
+        var faces = [
+          { c: [[-X, Y, -Z], [X, Y, -Z], [X, Y, Z], [-X, Y, Z]], n: [0, -1, 0], fill: '#1C2C42', top: true },
+          { c: [[-X, Y + T, -Z], [X, Y + T, -Z], [X, Y + T, Z], [-X, Y + T, Z]], n: [0, 1, 0], fill: '#0E1724' },
+          { c: [[-X, Y, Z], [X, Y, Z], [X, Y + T, Z], [-X, Y + T, Z]], n: [0, 0, 1], fill: '#132136' },
+          { c: [[-X, Y, -Z], [X, Y, -Z], [X, Y + T, -Z], [-X, Y + T, -Z]], n: [0, 0, -1], fill: '#132136' },
+          { c: [[X, Y, -Z], [X, Y, Z], [X, Y + T, Z], [X, Y + T, -Z]], n: [1, 0, 0], fill: '#16263B' },
+          { c: [[-X, Y, -Z], [-X, Y, Z], [-X, Y + T, Z], [-X, Y + T, -Z]], n: [-1, 0, 0], fill: '#16263B' }
+        ];
+        var topVisible = false, vis = [];
+        faces.forEach(function (f) {
+          var cx = 0, cy = 0, cz = 0; f.c.forEach(function (p) { cx += p[0] / 4; cy += p[1] / 4; cz += p[2] / 4; });
+          var p0 = project({ x: cx, y: cy, z: cz }), p1 = project({ x: cx + f.n[0] * 10, y: cy + f.n[1] * 10, z: cz + f.n[2] * 10 });
+          if (!st.three) { if (f.n[2] === 1) { vis.push(f); topVisible = true; } return; }
+          if (p1.z - p0.z > 0.05) { vis.push(f); if (f.top) topVisible = true; }
+        });
+        var drawSlab = function () {
+          vis.forEach(function (f) {
+            var pts = f.c.map(function (p) { return project({ x: p[0], y: p[1], z: p[2] }); });
+            ctx.beginPath(); pts.forEach(function (p, i) { if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }); ctx.closePath();
+            ctx.fillStyle = f.fill; ctx.fill(); ctx.strokeStyle = '#3F6688'; ctx.lineWidth = 1.6; ctx.stroke();
+            if (f.top) {   // faint grid so the top reads as a flat plane
+              ctx.save(); ctx.strokeStyle = 'rgba(110,160,205,0.22)'; ctx.lineWidth = 1;
+              for (var gx = -X + 50; gx < X; gx += 50) line(project({ x: gx, y: Y, z: -Z }), project({ x: gx, y: Y, z: Z }));
+              for (var gz = -Z + 52; gz < Z; gz += 52) line(project({ x: -X, y: Y, z: gz }), project({ x: X, y: Y, z: gz }));
+              ctx.restore();
+            }
+          });
+          var lp = st.three ? project({ x: X - 120, y: Y, z: Z - 22 }) : project({ x: 0, y: Y + T + 24, z: 0 });
+          ctx.save(); ctx.fillStyle = '#A3B1C8'; ctx.font = '15px "Zen Kaku Gothic New", system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('触媒（Pd, Pt, Ni）の表面', lp.x, lp.y); ctx.restore();
+        };
+        if (topVisible) drawSlab(); else slabAfter = drawSlab;
       }
       var cmds = [];
       var all = {}; fa.links.concat(fb.links).forEach(function (l) { all[l] = 1; });
@@ -339,6 +376,7 @@
       });
       Object.keys(at).forEach(function (k) { var a = at[k]; cmds.push({ z: st.three ? a.z : 1e9, f: function () { atom(a); } }); });
       cmds.sort(function (x, y) { return x.z - y.z; }).forEach(function (c) { c.f(); });
+      if (slabAfter) slabAfter();
       if (st.arrows && t < 0.74) { ctx.globalAlpha = 1 - t / 0.74; fa.arrows.forEach(function (a) { arrow(a, at, phase / 0.42); }); ctx.globalAlpha = 1; }
       seek.value = st.time;
       bPrev.disabled = st.time <= 0; bNext.disabled = st.time >= N - 1;
