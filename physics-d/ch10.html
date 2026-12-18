@@ -59,15 +59,246 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 .yt button:hover .yt-play{background:#FFFFFF}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-</head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<style>
+.n10{font-size:17px;color:#cbd4dc;line-height:2;overflow-wrap:anywhere}
+.n10 p{margin:1.2em 0}.n10 strong,.n10 h3{color:#f1f4f6}
+.n10 h3{font-size:1.19em;line-height:1.6;margin:2em 0 .7em;border-left:3px solid #edc88b;padding-left:14px}
+.n10 .katex{font-size:1.1em}
+.eq10{display:flex;align-items:center;gap:12px;margin:14px 0;background:#101820;padding:0 14px;color:#f1f4f6}
+.scroll10{flex:1;min-width:0;overflow:auto}.scroll10 .katex-display{width:max-content;min-width:100%}.eq10 small{color:#b4bfca}
+.lab10{background:#0c151d;border:1px solid #293741;padding:20px;margin:28px 0;font-size:15px;line-height:1.6}
+.lab10 figcaption,.lab10 output,.n10 summary{color:#f6cf8e}
+.lab10 svg{display:block;width:100%;max-width:550px;margin:14px auto}
+.lab10 input{display:block;width:100%;margin:4px 0 12px;accent-color:#68dbbe;height:24px}.lab10 b{float:right;color:white}.n10 summary{cursor:pointer}.n10 table{width:100%;font-size:.86em;border-collapse:collapse}.n10 td{border-bottom:1px solid #293741;padding:6px}.n10 tr:first-child{color:#f6cf8e}
+@media(max-width:600px){.n10{font-size:16px}.eq10{padding:0 6px;font-size:14px;gap:5px}.lab10{padding:12px}.n10 td{padding:3px}.n10 .tex10{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;padding:2px 0}.scroll10 .tex10{max-width:none;display:block;overflow:visible}}
+</style></head>
 <body>
 <div style="width: 100%; box-sizing: border-box; background: #000000; color: #E8ECF0; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif; font-size: 16px; line-height: 1.75">
 <a class="skip" href="#main">本文へスキップ</a><header style="position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.78); backdrop-filter: blur(14px)"><nav aria-label="サイト" style="max-width: 1160px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px"><a class="navlink" href="../index.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.04em"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</a><div style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px; font-weight: 500"><a class="navlink" href="../index.html#courses-b" style="padding: 8px 0">科目一覧</a><a class="navlink" href="../index.html#about-b" style="padding: 8px 0">NABLAについて</a></div></nav></header>
 <main id="main">
-<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#physics-b" style="color: #A9B3BE">物理学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">物理学D</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第10章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #F6CF8E">物理学D　第10章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">静電界中の誘電体</h1><p style="margin: 16px 0 0; display: inline-block; padding: 6px 12px; background: #161A1F; font-size: 13px; color: #A9B3BE">このページは仮公開です。章立ては教科書の目次にもとづいています。本文と動画は、あとで追加します。</p><div style="display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 30px; align-items: flex-start"><div style="flex: 1.7 1 520px; min-width: 0"><div style="position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #000000"><img src="../assets/img/thumbs/p-phd10.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 0; padding: 6px 12px; background: rgba(5,8,11,0.86); font-size: 13px; font-weight: 700; color: #E8ECF0">動画は準備中</span></div><p style="margin: 8px 0 0; font-size: 14px; color: #C3CBD4">静電界中の誘電体（第10章）</p></div><nav class="toc" aria-label="この章の目次" style="flex: 1 1 280px; min-width: 0"><h2 style="margin: 0 0 6px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none"><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s10-1" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">10.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">誘電体と電気分極</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s10-2" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">10.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">電束密度</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s10-3" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">10.3</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">電界と電束密度の境界条件</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s10-4" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">10.4</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">誘電体を挟んだコンデンサーと電界のエネルギー</span></a></li></ol></nav></div><div style="margin-top: 48px; max-width: 820px"><section id="s10-1" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #F6CF8E">10.1</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">誘電体と電気分極</h2><p style="margin: 14px 0 0; font-size: 16px; color: #A9B3BE">本文は準備中です。</p></section><section id="s10-2" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #F6CF8E">10.2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">電束密度</h2><p style="margin: 14px 0 0; font-size: 16px; color: #A9B3BE">本文は準備中です。</p></section><section id="s10-3" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #F6CF8E">10.3</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">電界と電束密度の境界条件</h2><p style="margin: 14px 0 0; font-size: 16px; color: #A9B3BE">本文は準備中です。</p></section><section id="s10-4" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #F6CF8E">10.4</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">誘電体を挟んだコンデンサーと電界のエネルギー</h2><p style="margin: 14px 0 0; font-size: 16px; color: #A9B3BE">本文は準備中です。</p></section></div><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch9.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #F6CF8E">前の章　第9章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">真空中の電磁波</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">物理学D の目次に戻る</span></a><a class="tile" href="ch11.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: right"><span style="display: block; font-size: 13px; color: #F6CF8E">次の章　第11章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">静磁界中の物質・磁性体</span></a></nav></div></div>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#physics-b" style="color: #A9B3BE">物理学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">物理学D</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第10章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #F6CF8E">物理学D　第10章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">静電界中の誘電体</h1><p style="margin: 16px 0 0; display: inline-block; padding: 6px 12px; background: #161A1F; font-size: 13px; color: #A9B3BE">分極から電束密度、境界条件、コンデンサーのエネルギーまで。図を操作しながら式の導出を追えます。</p><div style="display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 30px; align-items: flex-start"><div style="flex: 1.7 1 520px; min-width: 0"><div style="position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #000000"><img src="../assets/img/thumbs/p-phd10.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; top: 0; padding: 6px 12px; background: rgba(5,8,11,0.86); font-size: 13px; font-weight: 700; color: #E8ECF0">動画は準備中</span></div><p style="margin: 8px 0 0; font-size: 14px; color: #C3CBD4">静電界中の誘電体（第10章）</p></div><nav class="toc" aria-label="この章の目次" style="flex: 1 1 280px; min-width: 0"><h2 style="margin: 0 0 6px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none"><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s10-1" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">10.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">誘電体と電気分極</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s10-2" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">10.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">電束密度</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s10-3" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">10.3</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">電界と電束密度の境界条件</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s10-4" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">10.4</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">誘電体を挟んだコンデンサーと電界のエネルギー</span></a></li></ol></nav></div><div style="margin-top: 48px; max-width: 820px"><section id="s10-1" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #F6CF8E">10.1</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">誘電体と電気分極</h2><article class="n10"><h3>絶縁体の中で何が動くのか</h3>
+<p>充電した平行平板コンデンサーから電池を外し、極板間を絶縁体で満たす。極板に与えた電荷はそのままであるが、電位差は小さくなる。電気容量 <span class="tex10">C=Q/V</span> が増大する理由を、物質内部の電荷の分布から考えよう。</p>
+<p>絶縁体では電荷が原子や分子などに束縛されている。それでも電界を加えれば、正電荷と負電荷が受ける力の向きは逆である。そこで、例えば原子核に対して電子の分布がわずかにずれ、正負の電荷の中心が一致しなくなる。このように物質内に電気的な偏りが生じる現象を<strong>電気分極</strong>といい、この性質に着目して絶縁体を<strong>誘電体</strong>という。</p>
+<figure class="lab10"></figure>
+<p>一様に分極した板では、隣り合う分子の正負の電荷が内部で打ち消し合う。一方、両端には相手のない電荷が残る。これが表面の<strong>分極電荷</strong>である。導体の静電誘導と異なり、電荷の変位は束縛された範囲に限られ、誘電体内部の電界は一般には零にならない。</p>
+<h3>分極ベクトルと分極電荷</h3>
+<p>分極に伴う正負の電荷の相対的なずれを、正電荷の移動に換算して考える。負電荷から正電荷へ向かう向きをとり、それに垂直な単位面積を横切る電荷量を大きさとしたベクトルが<strong>分極ベクトル</strong> <span class="tex10">\boldsymbol P</span> である。単位は <span class="tex10">\mathrm{C/m^2}</span> である。</p>
+<p>面素 <span class="tex10">dS</span> の単位法線 <span class="tex10">\boldsymbol n</span> と <span class="tex10">\boldsymbol P</span> のなす角を <span class="tex10">\theta</span> とする。<span class="tex10">\boldsymbol P</span> に垂直な面への射影の符号つき面積は <span class="tex10">dS'=dS\cos\theta</span> である。したがって、法線方向を正として数えた通過電荷は次式で与えられる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">dQ=P\,dS'=P\,dS\cos\theta
+=\boldsymbol P\cdot\boldsymbol n\,dS</span></div><small>(10.1)</small></div>
+<figure class="lab10"></figure>
+<p>断面積 <span class="tex10">dS</span> の細い筒を考え、側面を分極に沿わせる。入口と出口の分極を <span class="tex10">\boldsymbol P,\boldsymbol P'</span> とし、出口の外向き法線を <span class="tex10">\boldsymbol n</span> とする。入口の外向き法線は <span class="tex10">-\boldsymbol n</span> である。筒に残る電荷は、入った量から出た量を引いて求められる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+dq_{\mathrm P}
+&amp;=-\boldsymbol P\cdot(-\boldsymbol n)\,dS
+-\boldsymbol P'\cdot\boldsymbol n\,dS\\
+&amp;=-\iint_{\text{筒領域ABCDの表面}}P_n\,dS
+\end{aligned}</span></div><small>(10.2)</small></div>
+<p>ここで <span class="tex10">P_n</span> は外向き法線成分である。小さな筒をつなぎ合わせると、共有する面の寄与は互いに相殺される。任意の閉曲面 <span class="tex10">S</span> 内の分極電荷を <span class="tex10">q_{\mathrm P}</span> とすれば、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\iint_S P_n\,dS=-q_{\mathrm P}}</span></div><small>(10.3)</small></div>
+<p>外向きに正電荷が多く移動した分だけ、内部には負電荷が残る。これが負号の意味である。発散定理を用い、<span class="tex10">q_{\mathrm P}=\iiint_\Omega\rho_{\mathrm P}\,dV</span> と書けば、任意の領域で体積分が等しいことから次の微分形を得る。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\mathrm{div}\,\boldsymbol P=-\rho_{\mathrm P}}</span></div><small>(10.4)</small></div>
+<p>誘電体全体を囲む閉曲面を真空中にとると、面上で <span class="tex10">\boldsymbol P=\boldsymbol 0</span> となる。表面の電荷も含めた全分極電荷は零である。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\iiint_\Omega \rho_{\mathrm P}\,dV
+=-\iint_S P_n\,dS=0</span></div><small>(10.5)</small></div>
+<p>次に、薄い筒の一方の底面だけを真空中に出す。誘電体の外向き法線を <span class="tex10">\boldsymbol n</span> とすれば、真空側では <span class="tex10">\boldsymbol P'=\boldsymbol 0</span> である。筒の厚さを零に近づけ、（10.2）を底面積で割ると、表面の分極電荷面密度が得られる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\omega_{\mathrm P}=\boldsymbol P\cdot\boldsymbol n}</span></div><small>(10.6)</small></div>
+<p>したがって、一様な分極では内部の <span class="tex10">\rho_{\mathrm P}</span> は零でも、表面の <span class="tex10">\omega_{\mathrm P}</span> は零とは限らない。</p>
+<h3>電気感受率</h3>
+<p>電界が十分弱く、物質が線形かつ等方的に応答する場合を考える。分極を決めるのは、外部電荷と分極電荷の両方がつくる、その位置での電界 <span class="tex10">\boldsymbol E</span> である。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\boldsymbol P=\chi\boldsymbol E}</span></div><small>(10.7)</small></div>
+<p>比例係数 <span class="tex10">\chi</span> を<strong>電気感受率</strong>という。本章では次のように単位をもつ量として定義する。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">[\chi]=[P]/[E]
+=(\mathrm{C/m^2})/(\mathrm{V/m})
+=\mathrm{F/m}</span></div><small>(10.8)</small></div>
+<p>真空の誘電率 <span class="tex10">\varepsilon_0</span> で割った無次元量が<strong>比電気感受率</strong>である。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\bar\chi=\frac{\chi}{\varepsilon_0}</span></div><small>(10.9)</small></div>
+<p>表10.1　比電気感受率の例（教科書 p.139）</p><table><tbody><tr><td> 物質 </td><td> 比電気感受率 </td><td> 物質 </td><td> 比電気感受率 </td></tr><tr><td> 空気 </td><td> 0.00053 </td><td> ガラス </td><td> 6～9 </td></tr><tr><td> 石油 </td><td> 1.1 </td><td> 水 </td><td> 79 </td></tr><tr><td> 陶器 </td><td> 3～6 </td><td> チタン酸バリウム </td><td> 100～1000 </td></tr></tbody></table>
+<p>自発分極を示す物質のうち、外部電界によってその向きを反転できるものを強誘電体という。チタン酸バリウムはその一例である。</p>
+<h3>例題10-1　平板内部の電界</h3>
+<p>十分広い誘電体平板に垂直な外部電界 <span class="tex10">E_{\mathrm{ex}}</span> を加えた。端の影響を無視し、電気感受率 <span class="tex10">\chi</span> から内部電界の大きさを求める。</p>
+<p><strong>解</strong>　外部電界を下向きとする。（10.6）より上面に <span class="tex10">-P</span>、下面に <span class="tex10">+P</span> の面電荷が生じる。板の内部では、各面がつくる上向きの電界 <span class="tex10">P/(2\varepsilon_0)</span> が加わる。この<strong>反電界</strong>の大きさは <span class="tex10">E_{\mathrm d}=P/\varepsilon_0</span> である。</p>
+<figure class="lab10"></figure>
+<p>下向きを正にとり、（10.7）を用いて <span class="tex10">P</span> を消去する。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+E&amp;=E_{\mathrm{ex}}-E_{\mathrm d}\\
+&amp;=E_{\mathrm{ex}}-\frac{P}{\varepsilon_0}
+=E_{\mathrm{ex}}-\frac{\chi}{\varepsilon_0}E .
+\end{aligned}</span></div></div>
+<p>右辺の <span class="tex10">E</span> を含む項を左辺に移すと、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">E=\frac{\varepsilon_0}{\varepsilon_0+\chi}E_{\mathrm{ex}}</span></div><small>(10.10)</small></div>
+<p>水では <span class="tex10">\bar\chi\simeq79</span> であり、この配置では内部電界は外部電界の約 <span class="tex10">1/80</span> となる。</p>
+<p>面積 <span class="tex10">S</span> の極板で厚さ <span class="tex10">d</span> の板を挟み、極板にそれぞれ <span class="tex10">\pm Q</span> を与えると、極板自身のつくる電界は <span class="tex10">Q/(\varepsilon_0S)</span> である。これを（10.10）に代入する。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">E=\frac{\varepsilon_0}{\varepsilon_0+\chi}
+\frac{Q}{\varepsilon_0 S}
+=\frac{Q}{(\varepsilon_0+\chi)S}</span></div></div>
+<p><span class="tex10">V=Ed</span> より、電気容量は次のように求まる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">C=\frac{(\varepsilon_0+\chi)S}{d}</span></div><small>(10.11)</small></div></article></section><section id="s10-2" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #F6CF8E">10.2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">電束密度</h2><article class="n10"><h3>真電荷と分極電荷</h3>
+<p>極板に外部から与えた電荷のように、分極による電荷と区別して数える電荷を<strong>真電荷</strong>という。どちらの電荷も電界の源となるから、電界に対するガウスの法則には両者の密度の和が入る。（10.4）を代入すると、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\varepsilon_0\,\mathrm{div}\,\boldsymbol E
+=\rho=\rho_{\mathrm t}+\rho_{\mathrm P}
+=\rho_{\mathrm t}-\mathrm{div}\,\boldsymbol P</span></div><small>(10.12)</small></div>
+<p>右辺の分極の項を左に移すと、二つの発散を一つにまとめられる。そこで<strong>電束密度</strong>（電気変位）を次式で定義する。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\boldsymbol D=\varepsilon_0\boldsymbol E+\boldsymbol P}</span></div><small>(10.13)</small></div>
+<p><span class="tex10">\varepsilon_0\boldsymbol E</span> と <span class="tex10">\boldsymbol P</span> の単位はともに <span class="tex10">\mathrm{C/m^2}</span> である。この式の発散をとれば、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+\mathrm{div}\,\boldsymbol D
+&amp;=\varepsilon_0\,\mathrm{div}\,\boldsymbol E
++\mathrm{div}\,\boldsymbol P\\
+&amp;=\rho-\rho_{\mathrm P}=\rho_{\mathrm t}
+\end{aligned}</span></div></div>
+<p>このように分極電荷の項が相殺され、<strong>電束密度に対するガウスの法則</strong>が得られる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\mathrm{div}\,\boldsymbol D=\rho_{\mathrm t}}</span></div><small>(10.14)</small></div>
+<p>これを体積積分し、発散定理で閉曲面上の積分に直す。<span class="tex10">D_n</span> は外向き法線成分、<span class="tex10">q_{\mathrm t}</span> は内部に含まれる真電荷の総量である。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\iint_S D_n\,dS=q_{\mathrm t}}</span></div><small>(10.15)</small></div>
+<p>この式で決まるのは閉曲面を貫く電束の総量である。各点の <span class="tex10">\boldsymbol D</span> を求めるには、対称性や境界条件も考慮する必要がある。</p>
+<h3>誘電率</h3>
+<p>（10.13）に（10.7）を代入し、電界にかかる係数をまとめる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boldsymbol D=\varepsilon_0\boldsymbol E+\boldsymbol P
+=\varepsilon_0\boldsymbol E+\chi\boldsymbol E
+=(\varepsilon_0+\chi)\boldsymbol E</span></div></div>
+<p>この係数を<strong>誘電率</strong>、真空の誘電率に対する比を<strong>比誘電率</strong>と定める。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\varepsilon=\varepsilon_0(1+\bar\chi)=\varepsilon_0+\chi}</span></div><small>(10.16)</small></div>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\bar\varepsilon=\frac{\varepsilon}{\varepsilon_0}=1+\bar\chi}</span></div><small>(10.17)</small></div>
+<p>これにより、電束密度と電界の関係は次の形になる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{\boldsymbol D=\varepsilon\boldsymbol E}</span></div><small>(10.18)</small></div>
+<figure class="lab10"></figure>
+<p>電荷一定の平行平板では <span class="tex10">D=Q/S</span> が一定である。例えば比誘電率が4なら、<span class="tex10">\varepsilon_0 E</span> は <span class="tex10">D</span> の4分の1、<span class="tex10">P</span> は残りの4分の3を占める。</p></article></section><section id="s10-3" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #F6CF8E">10.3</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">電界と電束密度の境界条件</h2><article class="n10"><p>誘電率の異なる二つの物質の境界を微小な範囲で平面とみなす。各媒質について（10.18）を用いれば、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boldsymbol D_1=\varepsilon_1\boldsymbol E_1,\qquad
+\boldsymbol D_2=\varepsilon_2\boldsymbol E_2</span></div><small>(10.19)</small></div>
+<h3>電界の接線成分</h3>
+<p>静電界では <span class="tex10">\mathrm{rot}\,\boldsymbol E=\boldsymbol 0</span> であり、閉路に沿う電界の線積分は零である。境界をまたぐ長方形の長辺を境界と平行にとり、その長さを <span class="tex10">L</span> とする。短辺を零に近づけると、長辺に沿う積分だけが残る。往路と復路で向きが逆になるから <span class="tex10">E_{1t}L-E_{2t}L=0</span> となる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{E_{1t}=E_{2t}}</span></div><small>(10.20)</small></div>
+<h3>電束密度の法線成分</h3>
+<p>法線を媒質2から媒質1へ向ける。境界をまたぐ底面積 <span class="tex10">\Delta S</span> の円柱を薄くすると、側面を通る電束は零に近づく。上下の底面を通る電束の和は <span class="tex10">(D_{1n}-D_{2n})\Delta S</span> である。<strong>境界面上に真電荷がない場合</strong>、（10.15）よりこの和は零になる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{D_{1n}=D_{2n},\quad
+\text{または、}\quad
+\varepsilon_1 E_{1n}=\varepsilon_2 E_{2n}}</span></div><small>(10.21)</small></div>
+<figure class="lab10"></figure>
+<p>分極電荷が存在しても、真電荷がなければ（10.21）は成り立つ。誘電率が異なる場合、<span class="tex10">E_n</span> と <span class="tex10">D_t</span> は一般に不連続である。</p>
+<h3>例題10-2　誘電体表面における電界の向き</h3>
+<p>真空側の電界の大きさを <span class="tex10">E</span>、法線となす角を <span class="tex10">\theta</span> とする。境界に真電荷がないとき、誘電体側の電界の大きさ <span class="tex10">E'</span> と法線となす角 <span class="tex10">\theta'</span> を求める。</p>
+<p><strong>解</strong>　法線方向には（10.21）、接線方向には（10.20）を適用する。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\varepsilon E'\cos\theta'=\varepsilon_0 E\cos\theta</span></div><small>(1)</small></div>
+<div class="eq10"><div class="scroll10"><span class="tex10">E'\sin\theta'=E\sin\theta</span></div><small>(2)</small></div>
+<p>（2）を（1）で割り、誘電率を右辺に移すと、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\tan\theta'=\frac{\varepsilon}{\varepsilon_0}\tan\theta</span></div></div>
+<p>一方、（1）を <span class="tex10">\varepsilon</span> で割ってから二乗し、（2）の二乗を加えると、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">E'^2(\cos^2\theta'+\sin^2\theta')
+=E^2\left(\frac{\varepsilon_0^2}{\varepsilon^2}\cos^2\theta+\sin^2\theta\right)</span></div></div>
+<p>左辺の括弧内は1であるから、正の平方根をとればよい。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+E'&amp;=E\sqrt{\frac{\varepsilon_0^2}{\varepsilon^2}\cos^2\theta+\sin^2\theta}\\
+&amp;=E\sqrt{1-\left(1-\frac{\varepsilon_0^2}{\varepsilon^2}\right)\cos^2\theta}
+\end{aligned}</span></div></div>
+<figure class="lab10"></figure>
+<p><span class="tex10">\varepsilon&gt;\varepsilon_0</span> では法線成分のみが小さくなるので、斜めに入る電界は境界面に近い向きになる。<span class="tex10">\theta=\pi/2</span> のときは（1）、（2）から直接 <span class="tex10">E'=E</span> を得る。</p></article></section><section id="s10-4" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #F6CF8E">10.4</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">誘電体を挟んだコンデンサーと電界のエネルギー</h2><article class="n10"><h3>平行平板コンデンサーの電気容量</h3>
+<p>面積 <span class="tex10">S</span> の極板を間隔 <span class="tex10">d</span> で平行に置き、上の極板から下向きに <span class="tex10">x</span> 軸をとる。極板間に真電荷はなく、誘電率は厚さ方向にのみ変化する。端の乱れを無視すれば電界と電束密度はともに極板に垂直である。</p>
+<p>上の極板の真電荷面密度を <span class="tex10">\omega_{\mathrm t}=Q/S</span> とする。極板をまたぐ底面積 <span class="tex10">S'</span> の筒を考える。導体内の上底と、電束密度に平行な側面からの寄与は零である。（10.15）を適用すると、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+\iint_{S'}D_n\,dS&amp;=S'D=\omega_{\mathrm t}S',\\
+\therefore\quad D&amp;=\omega_{\mathrm t}=\frac QS
+\end{aligned}</span></div><small>(10.22)</small></div>
+<p>底面の位置を変えても、筒が包む真電荷は同じである。したがって <span class="tex10">D</span> は一定であるが、電界は各点の誘電率に応じて変わる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">E(x)=\frac{D}{\varepsilon(x)}
+=\frac{\omega_{\mathrm t}}{\varepsilon(x)}</span></div><small>(10.23)</small></div>
+<figure class="lab10"></figure>
+<p>上の極板と下の極板の電位差は、電界を厚さ方向に積分して求める。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+V&amp;=\int_0^d E(x)\,dx
+=\int_0^d\frac{\omega_{\mathrm t}}{\varepsilon(x)}\,dx\\
+&amp;=\frac QS\int_0^d\frac{1}{\varepsilon(x)}\,dx
+\end{aligned}</span></div><small>(10.24)</small></div>
+<p>電気容量の定義に戻ると、分子と分母の <span class="tex10">Q</span> が消える。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">C=\frac QV
+=\frac{S}{\displaystyle\int_0^d\frac{1}{\varepsilon(x)}\,dx}</span></div><small>(10.25)</small></div>
+<p>一様な誘電体なら分母の積分は <span class="tex10">d/\varepsilon</span> となる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{C=\frac{\varepsilon S}{d}}</span></div><small>(10.26)</small></div>
+<p>これは（10.11）と同じ結果である。真空の場合に比べ、電気容量は <span class="tex10">\bar\varepsilon</span> 倍となる。電池を外しておけば電位差が小さくなり、電池につないで電位差を保てば極板の電荷量が増加する。</p>
+<h3>電界のエネルギー密度</h3>
+<p>線形・等方な誘電体中で、単位体積あたりに蓄えられる電気エネルギーは次式で与えられる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{u_E=\frac12\boldsymbol E\cdot\boldsymbol D
+=\frac12\varepsilon E^2}</span></div><small>(10.27)</small></div>
+<details open><summary>補足　式（10.27）の導出</summary>
+<p>充電の途中で電荷が <span class="tex10">q</span> のとき、さらに <span class="tex10">dq</span> を運ぶのに要する仕事は <span class="tex10">(q/C)dq</span> である。充電開始からの仕事を足し合わせる。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">U_E=\int_0^Q\frac qC\,dq=\frac{Q^2}{2C}=\frac12 QV</span></div></div>
+<figure class="lab10"></figure>
+<p>一様な平行平板の場合、<span class="tex10">Q=DS</span> と <span class="tex10">V=Ed</span> を代入し、極板間の体積 <span class="tex10">Sd</span> で割ればよい。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">u_E=\frac{U_E}{Sd}=\frac{(DS)(Ed)}{2Sd}
+=\frac12 ED=\frac12\varepsilon E^2</span></div></div>
+</details>
+<h3>例題10-3　球コンデンサー</h3>
+<p>半径 <span class="tex10">a,b</span>（<span class="tex10">a&lt;b</span>）の同心導体球殻に内側から <span class="tex10">+Q,-Q</span> を与え、その間を誘電率 <span class="tex10">\varepsilon</span> の一様な誘電体で満たす。電束密度、電界、電気容量を求め、エネルギー密度の積分から全電気エネルギーを計算する。</p>
+<p><strong>解</strong>　中心から距離 <span class="tex10">r</span> の球面上では、対称性により電束密度は半径方向を向き、大きさは一定である。球面内の真電荷に注目すると、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">4\pi r^2D(r)=q_{\mathrm t}(r)
+=\begin{cases}
+0 &amp; (r&lt;a),\\
+Q &amp; (a&lt;r&lt;b),\\
+0 &amp; (b&lt;r)
+\end{cases}</span></div></div>
+<p>したがって、両球殻の間では、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">D(r)=\frac{Q}{4\pi r^2},\qquad
+E(r)=\frac{D(r)}{\varepsilon}=\frac{Q}{4\pi\varepsilon r^2}</span></div></div>
+<p>内球殻の内側と外球殻の外側では、ともに電界は零である。</p>
+<figure class="lab10"></figure>
+<p>電界は半径によって異なるので、内球殻から外球殻まで積分する。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+V&amp;=\int_a^b E(r)\,dr
+=\frac{Q}{4\pi\varepsilon}\int_a^b\frac{dr}{r^2}\\
+&amp;=\frac{Q}{4\pi\varepsilon}\left[-\frac1r\right]_a^b\\
+&amp;=\frac{Q}{4\pi\varepsilon}\left(\frac1a-\frac1b\right)
+=\frac{Q(b-a)}{4\pi\varepsilon ab}
+\end{aligned}</span></div><small>(10.28)</small></div>
+<p>以上より、電気容量は</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\boxed{C=\frac QV=\frac{4\pi\varepsilon ab}{b-a}}</span></div></div>
+<p>次に半径 <span class="tex10">r</span>、厚さ <span class="tex10">dr</span> の球殻部分を考える。体積 <span class="tex10">4\pi r^2dr</span> に（10.27）のエネルギー密度を掛けると、</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+dU_E&amp;=\frac12\varepsilon E(r)^2\,4\pi r^2dr\\
+&amp;=\frac12\varepsilon
+\frac{Q^2}{16\pi^2\varepsilon^2r^4}\,4\pi r^2dr
+=\frac{Q^2}{8\pi\varepsilon}\frac{dr}{r^2}
+\end{aligned}</span></div></div>
+<p>半径 <span class="tex10">a</span> から <span class="tex10">b</span> まで積分し、先に求めた電気容量と比較する。</p>
+<div class="eq10"><div class="scroll10"><span class="tex10">\begin{aligned}
+U_E&amp;=\frac{Q^2}{8\pi\varepsilon}\int_a^b\frac{dr}{r^2}\\
+&amp;=\frac{Q^2}{8\pi\varepsilon}\left(\frac1a-\frac1b\right)\\
+&amp;=\frac{Q^2(b-a)}{8\pi\varepsilon ab}=\frac{Q^2}{2C}
+\end{aligned}</span></div></div>
+<p>電界から計算した全電気エネルギーは、充電の仕事から求めた値と一致する。</p></article></section></div><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch9.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #F6CF8E">前の章　第9章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">真空中の電磁波</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">物理学D の目次に戻る</span></a><a class="tile" href="ch11.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: right"><span style="display: block; font-size: 13px; color: #F6CF8E">次の章　第11章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">静磁界中の物質・磁性体</span></a></nav></div></div>
 </main>
 <footer style="border-top: 1px solid #1A1D22"><div style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; font-size: 14px; color: #A9B3BE"><span style="display: flex; align-items: center; gap: 8px; color: #E8ECF0; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.04em"><svg width="20" height="20" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</span><span style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="../index.html#about-b" style="color: #A9B3BE">NABLAについて</a><a href="../index.html#operator-b" style="color: #A9B3BE">運営者情報</a><a href="../index.html#contact-b" style="color: #A9B3BE">お問い合わせ</a><a href="../index.html#privacy-b" style="color: #A9B3BE">プライバシーポリシー</a></span><span>学生が自主的に運営する非公式の学習サイト</span></div></footer>
 </div>
 <script src="../assets/js/nabla-sims.js" defer></script>
-</body>
+<script>
+(()=>{
+const labs=[
+['図10.1　電気分極','外部電界（相対値）',-10,10,8],
+['図10.2　面素を通過する電荷','法線との角度 θ（°）',0,180,45],
+['図10.3　平板内の反電界','比誘電率',1,10,4],
+['電束密度の内訳　真電荷一定','比誘電率',1,10,4],
+['図10.4　境界をまたぐ積分','閉路と円柱の高さ',1,80,40],
+['図10.5　境界での電界の向き','真空側の角度 θ（°）',0,90,30],
+['図10.6　平行平板とガウス面','下底の位置 x/d（%）',5,95,65],
+['充電に要する仕事','充電量 q/Q（%）',0,100,70],
+['球コンデンサー　b = 3a','半径 r/a',1.01,2.99,1.5,.01]];
+document.querySelectorAll('.lab10').forEach((el,i)=>{
+const [title,label,min,max,val,step=1]=labs[i];
+el.innerHTML='<figcaption>'+title+'</figcaption><svg viewBox="0 0 400 176" role="img" aria-label="'+title+'"></svg><label>'+label+' <b></b><input type="range" min="'+min+'" max="'+max+'" value="'+val+'" step="'+step+'"></label>'+(i===5?'<label>比誘電率 <b></b><input type="range" min="1" max="8" value="3"></label>':'')+'<output></output>';
+const draw=()=>{
+let a=[...el.querySelectorAll('input')].map((e,j)=>{el.querySelectorAll('b')[j].textContent=e.value;return +e.value}),[v,k]=a,s='',o='',g='#68dbbe',y='#ffd080',w='#dae4ec',b='#79ccfa',p='#ff8c99',h='#344756',f=x=>x.toFixed(2);
+let line=(x,z,X,Z,c=w,d=2)=>s+='<line x1="'+x+'" y1="'+z+'" x2="'+X+'" y2="'+Z+'" stroke="'+c+'" stroke-width="'+d+'"/>',txt=(x,z,t,c=w)=>s+='<text x="'+x+'" y="'+z+'" fill="'+c+'" font-size="14" text-anchor="middle">'+t+'</text>',circle=(x,z,r,c,fill='none')=>s+='<circle cx="'+x+'" cy="'+z+'" r="'+r+'" stroke="'+c+'" stroke-width="1.6" fill="'+fill+'"/>',arr=(x,z,X,Z,c)=>{let l=Math.hypot(X-x,Z-z);if(l<.01)return;let m=Math.min(8,l*.45)/l,u=m*(X-x),t=m*(Z-z);line(x,z,X,Z,c,2.5);for(let j of [-.55,.55])line(X,Z,X-u+j*t,Z-t-j*u,c)},plate=()=>{for(let j of [28,149])line(45,j,355,j,w,5)};
+if(i===0){for(let x=65;x<360;x+=54)for(let z=57;z<=121;z+=32){circle(x,z,14,h);txt(x-v,z+5,'−',b);txt(x+v,z+5,'+',p)}arr(200-11*v,19,200+11*v,19,y);arr(200+8*v,157,200-8*v,157,p);o=v?'外部電界 '+v+'　上段は外部電界、下段は反電界。'+(v>0?'左端が負、右端が正。':'左端が正、右端が負。'):'分極は零。正負の中心が一致する。'}
+if(i===1){let t=v*Math.PI/180,c=Math.cos(t),d=Math.sin(t);line(194-62*d,88-62*c,194+62*d,88+62*c,b,5);arr(194,88,194+78*c,88-78*d,g);arr(194,88,335,88,y);txt(351,93,'P',y);txt(43,40,'法線 n',g);txt(43,67,'面素',b);o='dQ / (P dS) = cos θ = '+f(c)}
+if(i===2){plate();for(let x=69;x<350;x+=44){txt(x,20,'+',p);txt(x,168,'−',b);if(v>1){txt(x,46,'−',b);txt(x,141,'+',p)}}arr(95,53,95,124,y);arr(200,124,200,124-71*(1-1/v),p);arr(305,53,305,53+71/v,g);o='左から外部電界、反電界、合成電界。 E / Eₑₓ = '+f(1/v)}
+if(i===3){txt(200,35,'D',g);arr(40,54,360,54,g);arr(40,111,40+320/v,111,y);arr(40+320/v,111,360,111,p);txt(83,146,'ε₀E',y);txt(310,146,'P',p);o='ε₀E / D = '+f(1/v)+'　 P / D = '+f(1-1/v)}
+if(i===4){line(12,88,388,88);txt(100,25,'閉路',y);txt(295,25,'ガウス面',g);for(let j of [-1,1]){arr(100+j*52,88+j*v/2,100-j*52,88+j*v/2,y);line(100+j*52,88-v/2,100+j*52,88+v/2,y);s+='<ellipse cx="295" cy="'+(88+j*v/2)+'" rx="51" ry="9" stroke="'+g+'" fill="none"/>';line(295+j*51,88-v/2,295+j*51,88+v/2,g);arr(295,88+j*v/2,295,88+j*(v/2+26),g)}o='高さ '+v+'　高さを小さくすると、短辺と側面の寄与が零に近づく。'}
+if(i===5){let t=v*Math.PI/180,x=76*Math.sin(t),z=76*Math.cos(t);line(8,88,392,88);line(200,3,200,173,h);txt(50,38,'真空');txt(50,148,'誘電体');for(let j of [-1,1]){let X=200+j*x,Z=88+(j<0?-z:z/k);line(X,88,X,Z,b);line(200,88,X,88,g);if(j<0)arr(X,Z,200,88,y);else arr(200,88,X,Z,y)}o='θ′ = '+f(Math.atan2(x,z/k)*180/Math.PI)+'°　 E′ / E = '+f(Math.hypot(x,z/k)/76)}
+if(i===6){plate();let z=28+1.21*v;for(let x=90;x<=320;x+=55)arr(x,43,x,135,g);s+='<rect x="149" y="8" width="102" height="'+(z-8)+'" fill="#ffd08015" stroke="'+y+'" stroke-dasharray="5 3"/>';txt(28,32,'+');txt(28,153,'−');txt(370,z+5,'x',y);o='x/d = '+f(v/100)+'　下底を動かしても、包む真電荷は ωₜ S′。 D = Q/S'}
+if(i===7){let X=58+278*v/100,Z=144-120*v/100;arr(58,144,360,144,w);arr(58,144,58,9,w);line(58,144,336,24,y);s+='<polygon points="58,144 '+X+',144 '+X+','+Z+'" fill="#ffc24b55"/>';circle(X,Z,4,y,y);txt(30,22,'V');txt(370,149,'q');o='充電の仕事は三角形の面積。 U(q) / U(Q) = '+f((v/100)**2)}
+if(i===8){circle(145,88,76,b);circle(145,88,76/3,p,'#492833');circle(145,88,76*v/3,y);txt(145,93,'+Q');txt(47,93,'−Q',b);txt(302,49,'D(r) / D(a⁺)',g);arr(247,67,247+112/v**2,67,g);txt(302,114,'u(r) / u(a⁺)',y);arr(247,132,247+112/v**4,132,y);o='内球表面直外を基準に、電束密度は '+f(1/v**2)+' 倍、エネルギー密度は '+f(1/v**4)+' 倍。'}
+el.querySelector('svg').innerHTML=s;el.querySelector('output').textContent=o};
+el.oninput=draw;draw()});
+})();
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script>if(window.katex) document.querySelectorAll(".tex10").forEach(e=>katex.render(e.textContent,e,{displayMode:!!e.closest(".eq10"),throwOnError:false}));</script></body>
 </html>
