@@ -490,6 +490,12 @@
       if (SIMS[name] && !f.dataset.ready) { f.dataset.ready = '1'; try { SIMS[name](f); } catch (e) { f.querySelector('.sim-stage').textContent = 'シミュレーターを表示できませんでした。'; if (window.console) console.error(e); } }
     }
   }
+  // 再生マークはサムネイルの文字にかぶらないよう、右下に小さく置く
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.yt-play{left:auto!important;top:auto!important;right:12px;bottom:12px;transform:none!important;width:40px!important;height:40px!important;background:rgba(232,236,240,0.88)!important}.yt-play svg{width:17px!important;height:17px!important}';
+    document.head.appendChild(st);
+  })();
   function start() { mount(); mountVideos(); mountJumps(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
