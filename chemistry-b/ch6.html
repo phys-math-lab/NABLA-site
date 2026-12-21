@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>有機化学 第6章 酸化反応と還元反応｜NABLA</title>
-<meta name="description" content="有機化学 第6章「酸化反応と還元反応」。慶應義塾大学理工学部1・2年向けに、図解で定理・公式の意味と計算過程を解説します。">
+<meta name="description" content="慶應理工 化学B 有機化学 第6章 酸化反応と還元反応。炭素の酸化数の数え方、第1級・第2級・第3級アルコールの酸化、CrO3 による酸化の反応機構、LiAlH4・NaBH4 によるカルボニル化合物の還元を、構造式と動画で解説します。">
 <link rel="canonical" href="https://phys-math-lab.github.io/NABLA-site/chemistry-b/ch6.html">
 <meta property="og:title" content="有機化学 第6章 酸化反応と還元反応｜NABLA">
 <meta property="og:description" content="有機化学 第6章「酸化反応と還元反応」。慶應義塾大学理工学部1・2年向けに、図解で定理・公式の意味と計算過程を解説します。">
@@ -34,14 +34,169 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 .skip{position:absolute;left:16px;top:-80px;z-index:20;padding:10px 16px;background:#F2F5F8;color:#000000;font-weight:700;text-decoration:none}.skip:focus{top:12px}
 .tile:hover{background:#0F1A24!important}
 </style>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<style>
+.prose{font-size:17px;line-height:1.95;color:#C9D2DC}
+.prose p{margin:14px 0}
+.prose h3{font-weight:700;font-size:20px;line-height:1.5;color:#FFFFFF;margin:44px 0 6px}
+.prose strong{color:#FFFFFF}
+.prose ul,.prose ol{padding-left:1.4em;margin:12px 0}
+.prose li{margin:6px 0}
+.prose blockquote{margin:22px 0;padding:16px 22px;background:#091017;color:#D7DEE6}
+.prose blockquote p{margin:6px 0}
+.prose table{border-collapse:collapse;margin:22px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.prose th,.prose td{padding:10px 16px;border-bottom:1px solid #1E2A33;text-align:left;vertical-align:top}
+.prose th{color:#9AA6B2;font-weight:700}
+.prose details{margin:18px 0;padding:0 22px;background:#070C11}
+.prose summary{cursor:pointer;padding:14px 0;min-height:24px;color:#5CC0F2;font-weight:700}
+.prose summary:hover{text-decoration:underline;text-underline-offset:5px}
+.prose details[open]{padding-bottom:14px}
+.math-display{overflow-x:auto;overflow-y:hidden;margin:16px 0;padding:6px 0}
+.prose .katex-display{margin:0}.prose .katex{font-size:1.12em}
+.katex{font-size:1.07em;color:#F2F5F8}
+.goal blockquote{margin-top:28px}
+</style>
+<style>
+.fig{margin:26px auto 30px;padding:18px 18px 14px;background:#05080B}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:#B4BDC7}
+.fig-num{font-weight:700;color:#FFFFFF;margin-right:10px}
+.fig-img{background:#000000;padding:12px 12px 14px}
+.fig-img figcaption{padding:0 4px}
+.point{margin:26px 0 10px;padding:20px 24px 8px;background:#0B131B}
+.point-title{margin:0 0 6px !important;font-weight:700;font-size:17px;letter-spacing:.08em;color:#93E6DD}
+.point ul{margin:0 0 10px;padding-left:1.2em}
+.point li{margin:6px 0;font-size:18px;line-height:1.8;color:#E8ECF0}
+.lecture{margin:18px 0 22px;padding:18px 20px;background:#091017}
+.lecture p{margin:0}
+.lecture-tag{font-size:13px;font-weight:700;color:#93E6DD}
+.lecture-title{margin-top:2px !important;font-family:'Shippori Mincho',serif;font-weight:700;font-size:20px;color:#FFFFFF}
+.lecture-meta{margin-top:4px !important;font-size:14px;color:#A9B3BE}
+.lecture-toc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.lecture-toc li{display:flex;gap:14px;font-size:15px}
+.lecture-toc .ts{flex:none;min-width:44px;color:#8A95A2;font-variant-numeric:tabular-nums}
+button.ts{font:inherit;font-size:15px;background:none;border:0;padding:0;color:#5CC0F2;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+button.ts:hover{color:#9AD7F6}
+.lecture-toc a{color:#C3CBD4;text-decoration:none}.lecture-toc a:hover{color:#FFFFFF;text-decoration:underline}
+</style>
+<style>
+.sim{margin:22px 0 30px;padding:18px 18px 16px;background:#05080B}
+.sim figcaption{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.sim-title{font-weight:700;font-size:17px;color:#FFFFFF}
+.sim-cap{font-size:14px;line-height:1.7;color:#A9B3BE;margin:0}
+.sim-stage canvas{display:block;width:100%}
+.sim-stage canvas:focus-visible{outline:2px solid #3FB0DC;outline-offset:2px}
+.sim-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin-top:14px;font-size:14px;color:#C3CBD4}
+.sim-field{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:1 1 200px}
+.sim-field label{display:flex;justify-content:space-between;gap:12px}
+.sim-field output{color:#FFFFFF;font-variant-numeric:tabular-nums}
+.sim-field input[type=range]{width:100%;accent-color:#3FB0DC;min-height:24px}
+.sim-choice{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.sim-choice-label{width:100%}
+.sim-choice button,.sim-btn{font:inherit;font-size:14px;color:#C3CBD4;background:#161A1F;border:0;padding:8px 14px;min-height:36px;cursor:pointer}
+.sim-choice button[aria-pressed=true]{background:#3FB0DC;color:#05080B;font-weight:700}
+.sim-btn:hover,.sim-choice button:hover{color:#FFFFFF}
+.sim-choice button[aria-pressed=true]:hover{color:#05080B}
+.sim-check{flex-direction:row;align-items:center;gap:8px;min-width:0;flex:0 1 auto}
+.sim-check input{accent-color:#3FB0DC;width:18px;height:18px;margin:0}
+.sim-play{background:#E8ECF0;color:#05080B;font-weight:700}
+.sim-play:hover{color:#05080B;background:#FFFFFF}
+.sim-hint{width:100%;margin:0;font-size:13px;color:#8A95A2}
+.yt button:focus-visible{outline:2px solid #3FB0DC;outline-offset:-4px}
+.yt button:hover .yt-play{background:#FFFFFF}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<style>
+.mech{margin:22px 0 30px;padding:18px 18px 16px;background:#05080B}
+.mech figcaption{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.mech-title{font-weight:700;font-size:17px;color:#FFFFFF}
+.mech-cap{font-size:14px;line-height:1.7;color:#A9B3BE;margin:0}
+.mech-stage canvas{display:block;width:100%;height:clamp(200px,42vw,360px);background:radial-gradient(ellipse at 50% 40%,#101A22 0%,#05080B 75%);touch-action:none;cursor:grab}
+.mech-stage canvas.dragging{cursor:grabbing}
+.mech-stage canvas:focus-visible{outline:2px solid #3FB0DC;outline-offset:-2px}
+.mech-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.mech-row-sub{margin-top:10px;font-size:14px;color:#C3CBD4}
+.mech-btn,.mech-step{font:inherit;font-size:14px;color:#C3CBD4;background:#161A1F;border:0;padding:8px 14px;min-height:36px;cursor:pointer}
+.mech-btn:hover:not(:disabled),.mech-step:hover{color:#FFFFFF}
+.mech-btn:disabled{opacity:.4;cursor:default}
+.mech-btn[aria-pressed=true]{background:#3FB0DC;color:#05080B;font-weight:700}
+.mech-play{background:#E8ECF0;color:#05080B;font-weight:700}
+.mech-play:hover:not(:disabled){background:#FFFFFF;color:#05080B}
+.mech-opt{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:#C3CBD4}
+.mech-opt input{accent-color:#3FB0DC;width:17px;height:17px;margin:0}
+.mech-opt select{font:inherit;font-size:14px;color:#E8ECF0;background:#161A1F;border:0;padding:6px 8px}
+.mech-seek{width:100%;margin:12px 0 4px;accent-color:#3FB0DC}
+.mech-steps{display:flex;flex-wrap:wrap;gap:6px}
+.mech-step[aria-current=true]{background:#0F2A38;color:#FFFFFF;box-shadow:inset 0 -2px 0 #3FB0DC}
+.mech-explain{margin-top:12px;padding:12px 14px;background:#0B131B}
+.mech-explain p{margin:0}
+.mech-explain-title{font-weight:700;font-size:15px;color:#FFFFFF}
+.mech-explain-text{margin-top:4px !important;font-size:15px;line-height:1.8;color:#C3CBD4}
+.mech-hint{margin:10px 0 0;font-size:13px;color:#8A95A2}
+</style>
 </head>
 <body>
 <div style="width: 100%; box-sizing: border-box; background: #000000; color: #E8ECF0; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif; font-size: 16px; line-height: 1.75">
 <a class="skip" href="#main">本文へスキップ</a><header style="position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.78); backdrop-filter: blur(14px)"><nav aria-label="サイト" style="max-width: 1160px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px"><a class="navlink" href="../index.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.04em"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</a><div style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px; font-weight: 500"><a class="navlink" href="../index.html#courses-b" style="padding: 8px 0">科目一覧</a><a class="navlink" href="../index.html#about-b" style="padding: 8px 0">NABLAについて</a></div></nav></header>
 <main id="main">
-<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#chem-b" style="color: #A9B3BE">化学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">有機化学</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第6章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #93E6DD">有機化学　第6章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">酸化反応と還元反応</h1><p style="margin: 16px 0 0; display: inline-block; padding: 6px 12px; background: #161A1F; font-size: 13px; color: #A9B3BE">このページは仮公開です。章立ては教科書の目次にもとづいています。本文と動画は、あとで追加します。</p><div style="display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 30px; align-items: flex-start"><div style="flex: 1.7 1 520px; min-width: 0"><div class="gridbg" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #000000; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06)"><div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #E8ECF0; display: flex; align-items: center; justify-content: center"><svg width="27" height="27" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#000000"></path></svg></div><span style="position: absolute; left: 16px; bottom: 12px; font-size: 13px; color: #A9B3BE">第6章 の動画（準備中）</span></div></div><nav class="toc" aria-label="この章の目次" style="flex: 1 1 280px; min-width: 0"><h2 style="margin: 0 0 6px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none"><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-1" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6-1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">有機化合物中の炭素の酸化数の定義</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-2" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6-2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">アルコールのカルボニル化合物への酸化反応</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-3" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6-3</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">カルボニル化合物のアルコールへの還元反応</span></a></li></ol></nav></div><div style="margin-top: 48px; max-width: 820px"><section id="s6-1" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6-1</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">有機化合物中の炭素の酸化数の定義</h2><p style="margin: 14px 0 0; font-size: 16px; color: #A9B3BE">本文は準備中です。</p></section><section id="s6-2" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6-2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">アルコールのカルボニル化合物への酸化反応</h2><p style="margin: 14px 0 0; font-size: 16px; color: #A9B3BE">本文は準備中です。</p></section><section id="s6-3" style="padding: 40px 0; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6-3</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em">カルボニル化合物のアルコールへの還元反応</h2><p style="margin: 14px 0 0; font-size: 16px; color: #A9B3BE">本文は準備中です。</p></section></div><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch5.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #93E6DD">前の章　第5章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">脱離反応</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">有機化学 の目次に戻る</span></a><div></div></nav></div></div>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#chem-b" style="color: #A9B3BE">化学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">有機化学</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第6章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #93E6DD">有機化学　第6章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">酸化反応と還元反応</h1><div style="display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 30px; align-items: flex-start"><div style="flex: 1.7 1 520px; min-width: 0"><div class="yt" data-id="gbztRHnbeY4" data-title="第6章 酸化反応と還元反応（連続講義 #6）" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #000000"><button type="button" aria-label="動画を再生：第6章 酸化反応と還元反応（連続講義 #6）" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: transparent; border: 0; padding: 0; cursor: pointer"><img src="../assets/img/thumbs/gbztRHnbeY4.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" class="yt-play" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(232,236,240,0.92); display: flex; align-items: center; justify-content: center"><svg width="27" height="27" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#000000"></path></svg></span></button></div><p style="margin: 8px 0 0; font-size: 14px; color: #C3CBD4">第6章 酸化反応と還元反応（連続講義 #6）</p><p style="margin: 10px 0 0; font-size: 13px; color: #8A95A2">再生ボタンを押すと YouTube の動画を読み込みます。</p></div><nav class="toc" aria-label="この章の目次" style="flex: 1 1 280px; min-width: 0"><h2 style="margin: 0 0 6px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none"><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-1" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">導入（酸化と還元とは）</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-2" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">炭素の酸化数の数え方</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-3" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6.3</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">アルコールの酸化</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-4" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6.4</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">酸化の反応機構（参考）</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-5" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6.5</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">カルボニル化合物の還元</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-6" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6.6</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">還元の反応機構（参考）</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s6-7" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">6.7</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">まとめ</span></a></li></ol></nav></div><div class="prose goal" style="margin-top: 40px; max-width: 820px"><div class="lecture">
+<p class="lecture-tag">連続講義 #6</p>
+<p class="lecture-title">酸化反応と還元反応</p>
+<p class="lecture-meta">範囲：後半テキスト p.35〜37　／　動画：約7分15秒</p>
+<ol class="lecture-toc">
+<li><button type="button" class="ts yt-jump" data-id="gbztRHnbeY4" data-t="0" aria-label="動画を 0:00 から再生">0:00</button><a href="#s6-1">導入（酸化と還元とは）</a></li>
+<li><button type="button" class="ts yt-jump" data-id="gbztRHnbeY4" data-t="41" aria-label="動画を 0:41 から再生">0:41</button><a href="#s6-2">炭素の酸化数の数え方</a></li>
+<li><button type="button" class="ts yt-jump" data-id="gbztRHnbeY4" data-t="122" aria-label="動画を 2:02 から再生">2:02</button><a href="#s6-3">アルコールの酸化</a></li>
+<li><button type="button" class="ts yt-jump" data-id="gbztRHnbeY4" data-t="177" aria-label="動画を 2:57 から再生">2:57</button><a href="#s6-4">酸化の反応機構（参考）</a></li>
+<li><button type="button" class="ts yt-jump" data-id="gbztRHnbeY4" data-t="280" aria-label="動画を 4:40 から再生">4:40</button><a href="#s6-5">カルボニル化合物の還元</a></li>
+<li><button type="button" class="ts yt-jump" data-id="gbztRHnbeY4" data-t="325" aria-label="動画を 5:25 から再生">5:25</button><a href="#s6-6">還元の反応機構（参考）</a></li>
+<li><button type="button" class="ts yt-jump" data-id="gbztRHnbeY4" data-t="392" aria-label="動画を 6:32 から再生">6:32</button><a href="#s6-7">まとめ</a></li>
+</ol>
+</div></div><div class="prose" style="margin-top: 24px; max-width: 820px"><section id="s6-1" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6.1</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">導入（酸化と還元とは）</h2><h3>電子のやりとり</h3> <p><strong>酸化</strong>は電子を奪われる反応、<strong>還元</strong>は電子を受け取る反応です。無機化学では、鉄イオンの価数が変わるように、電子の出入りが目に見えました。</p>
+<p>ところが有機化合物の結合はほとんどが共有結合なので、電子がどちらにあるのかが見えにくくなります。そこで、<strong>炭素の酸化数</strong>という物差しを使います。この章では、この物差しで<strong>アルコールの酸化</strong>と<strong>カルボニル化合物の還元</strong>を見ていきます。</p></section><section id="s6-2" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6.2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">炭素の酸化数の数え方</h2><h3>電子対は電気陰性度の大きいほうへ</h3> <p>共有結合の電子対を、電気陰性度の大きい原子が全部持っていくと考えます。炭素（2.5）より大きい O（3.5）・N（3.0）・ハロゲンには電子対をあげ、炭素より小さい H（2.1）からは電子対をもらいます。炭素どうしは同じ力の綱引きなので、引き分けで 0 です。</p>
+<p>メタンでは、炭素の最外殻電子はもともと4個ですが、4つの H から電子をもらって8個になります。4個多いので、酸化数は −4 です。</p>
+<h3>実際の数え方</h3> <ul> <li>C–H 結合1本につき <strong>−1</strong></li> <li>C–O・C–N・C–X 結合1本につき <strong>+1</strong>（二重結合は2本と数える）</li> <li>C–C 結合は <strong>0</strong></li> </ul>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/chem/7-01.webp" alt="メタン −4、メタノール −2、ホルムアルデヒド 0、ギ酸 +2、二酸化炭素 +4 と、炭素の酸化数が上がっていく図" width="2000" height="940" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図6-1</span>炭素が1つの化合物の酸化数。O との結合が増え、H との結合が減るほど酸化数が大きくなる。</figcaption></figure>
+<p>O との結合が増えて H との結合が減るほど、酸化数は大きくなります。これが有機化合物の<strong>酸化</strong>で、逆向きが<strong>還元</strong>です。</p></section><section id="s6-3" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6.3</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">アルコールの酸化</h2><h3>OH の付いた炭素の H の数で決まる</h3> <p>アルコールを酸化すると何ができるかは、<strong>OH の付いた炭素に H がいくつあるか</strong>で決まります。</p>
+<ul> <li><strong>第1級アルコール</strong>（H が2つ）：アルデヒドになり、さらに酸化されてカルボン酸になる。酸化数は −1 → +1 → +3。</li> <li><strong>第2級アルコール</strong>（H が1つ）：ケトンになる。酸化数は 0 → +2。ケトンの炭素にはもう H がないので、ここで止まる。</li> <li><strong>第3級アルコール</strong>（H がない）：酸化されない。</li> </ul>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/chem/7-02.webp" alt="第1級・第2級・第3級アルコールの酸化の結果を3段に並べた図" width="2200" height="1280" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図6-2</span>OH の付いた炭素の H（緑）の数で、アルデヒド・カルボン酸／ケトン／酸化されない、が分かれる。</figcaption></figure>
+<p>酸化剤には、無水クロム酸 CrO₃ や二クロム酸カリウム K₂Cr₂O₇ を使います。どちらもクロムに酸素がたくさん結合した化合物です。第3級が酸化されない理由は、次の反応機構でわかります。</p></section><section id="s6-4" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6.4</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">酸化の反応機構（参考）</h2><p>ここからは参考として、第2級アルコールが CrO₃ で酸化されるしくみを見ます。</p>
+<h3>① 求核付加</h3> <p>Cr の電気陰性度は 1.7、O は 3.5 なので、Cr はわずかにプラス、O はわずかにマイナスです。アルコールの O の非共有電子対が、プラスの Cr を攻撃します。同時に Cr=O の π 電子が O へ移ります。これは第3章で学んだ、カルボニルへの求核付加と同じ形です。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/chem/7-03.webp" alt="アルコールの O が CrO3 の Cr を攻撃する矢印①と、Cr=O の π 電子が O に移る矢印②、できる中間体" width="2200" height="1040" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図6-3</span>①・②：O の非共有電子対が Cr を攻撃し、π 電子が O へ移る（求核付加）。</figcaption></figure>
+<h3>② プロトンの移動と ③ 脱離</h3> <p>中間体では、アルコール側の O がプラス、クロム側の O がマイナスです。マイナスの O がプラスの O の H を受け取り、電荷が打ち消されます。</p>
+<p>最後に、OH の付いていた炭素の H が H⁺ として外れます。C–H 結合の電子対は C と O の間に入って二重結合をつくり、O–Cr 結合の電子対は Cr の側へ移ります。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/chem/7-04.webp" alt="C–H の電子が C=O をつくる矢印③と、O–Cr の電子が Cr に移る矢印④、生成するケトンと CrO3H−" width="2200" height="1120" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図6-4</span>③・④：隣の H が外れて C=O ができ、クロムを含む部分が脱離基として離れる。</figcaption></figure>
+<p>これは第5章の脱離反応と同じ形です。だから、OH の付いた炭素に H がない第3級アルコールは、この段階に進めず、酸化されません。</p>
+<p>反応の前後で、炭素の酸化数は 0 → +2（酸化）、クロムは +6 → +4（還元）。酸化と還元は必ずセットで起こります。</p>
+<div class="point">
+<p class="point-title">前の回を見直す</p>
+<p>求核付加は<a href="ch3.html#s3-6">第3章（連続講義 #3）</a>、脱離反応は<a href="ch5.html">第5章（連続講義 #5）</a>で扱いました。忘れてしまった人は、その回の動画を見直してください。</p>
+</div></section><section id="s6-5" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6.5</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">カルボニル化合物の還元</h2><h3>カルボニル化合物はアルコールに還元される</h3> <p>ケトンやアルデヒドを還元すると、アルコールになります。ケトンの炭素の酸化数は +2 から 0 に減ります。</p>
+<h3>還元剤</h3> <p>還元剤には、水素化アルミニウムリチウム LiAlH₄ や水素化ホウ素ナトリウム NaBH₄ を使います。どちらも、Al や B に H が4つ結合した陰イオンを含み、1つの陰イオンから<strong>マイナスの水素 H⁻</strong> を4個わたせます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/chem/7-05.webp" alt="LiAlH4 と NaBH4 の構造式" width="2000" height="840" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図6-5</span>LiAlH₄ と NaBH₄。H の電気陰性度は Al・B より大きく、H がわずかにマイナスになっている。</figcaption></figure>
+<p>このマイナスの水素（電子を2つ持った H）は<strong>ヒドリドイオン</strong>と呼ばれます。名前は参考程度で、覚えなくて大丈夫です。</p></section><section id="s6-6" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6.6</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">還元の反応機構（参考）</h2><h3>H⁻ の求核付加</h3> <p>Al–H 結合の電子対が、H と一緒にカルボニル炭素を攻撃します。同時に C=O の π 電子が O へ移ります。第3章のグリニャール反応と同じ求核付加で、攻めてくるのが炭素の代わりに H⁻ になっただけです。マイナスになった O は Al と結合します。</p>
+<p>Al にはまだ H が3つ残っているので、同じ反応がくり返され、4つのカルボニル化合物が1つの Al に付きます。最後に水を加えると、4つのアルコールができます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/chem/7-06.webp" alt="H⁻ がカルボニル炭素を攻撃する矢印と、水を加えて4つのアルコールと LiOH・Al(OH)3 ができる式" width="2200" height="1240" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図6-6</span>H⁻ の求核付加を4回くり返し、水で後処理すると 4 分子のアルコールができる。</figcaption></figure>
+<h3>上下からの攻撃とラセミ体</h3> <p>カルボニル基は平面なので、H⁻ は上からも下からも同じように攻撃できます。新しく不斉炭素ができるときは、2つの鏡像体が同じ量だけでき、<strong>ラセミ体</strong>になります。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/chem/7-07.webp" alt="平面のカルボニルに上下から H⁻ が近づき、鏡像体が1対1でできる図" width="2200" height="1040" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図6-7</span>上下から同じ割合で攻撃されるので、鏡像体が 1 : 1 のラセミ体になる。</figcaption></figure>
+<div class="point">
+<p class="point-title">教科書外の内容</p>
+<p>この内容は教科書には載っていませんが、過去問で出てくるので紹介しました。</p>
+</div></section><section id="s6-7" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">6.7</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">まとめ</h2><p>有機化合物の酸化と還元は、炭素の酸化数で考えます。O との結合が増えて H との結合が減るのが酸化、その逆が還元です。</p>
+<p>第1級アルコールはアルデヒドを経てカルボン酸に、第2級アルコールはケトンに酸化され、第3級アルコールは酸化されません。酸化の最後の段階が、OH の付いた炭素の H が外れる脱離反応と同じ形だからです。カルボニル化合物は、H⁻ の求核付加でアルコールに還元されます。</p>
+<div class="point">
+<p class="point-title">要点</p>
+<ul>
+<li>C–H：−1、C–O：+1、C–C：0</li>
+<li>第1級 → アルデヒド → カルボン酸、第2級 → ケトン、第3級 → 酸化されない</li>
+<li>酸化の最後は脱離（第5章）、還元は求核付加（第3章）と同じ形</li>
+<li>LiAlH₄・NaBH₄ は H⁻ を4個わたす</li>
+<li>新しい不斉炭素ができるとラセミ体（過去問で出る）</li>
+</ul>
+</div></section></div><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch5.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #93E6DD">前の章　第5章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">脱離反応</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">有機化学 の目次に戻る</span></a></nav></div></div>
 </main>
 <footer style="border-top: 1px solid #1A1D22"><div style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; font-size: 14px; color: #A9B3BE"><span style="display: flex; align-items: center; gap: 8px; color: #E8ECF0; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.04em"><svg width="20" height="20" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</span><span style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="../index.html#about-b" style="color: #A9B3BE">NABLAについて</a><a href="../index.html#operator-b" style="color: #A9B3BE">運営者情報</a><a href="../index.html#contact-b" style="color: #A9B3BE">お問い合わせ</a><a href="../updates/" style="color: #A9B3BE">更新履歴</a><a href="../index.html#privacy-b" style="color: #A9B3BE">プライバシーポリシー</a></span><span>学生が自主的に運営する非公式の学習サイト</span></div></footer>
 </div>
+<script src="../assets/js/nabla-sims.js" defer></script>
+<script>(function(){function fit(){document.querySelectorAll(".math-display").forEach(function(d){var k=d.querySelector(".katex-display");if(!k)return;k.style.fontSize="";var w=d.clientWidth,s=k.scrollWidth;if(s>w+1){var r=Math.max(.78,w/s);k.style.fontSize=(r*100).toFixed(1)+"%"}})}window.addEventListener("load",fit);window.addEventListener("resize",fit)})()</script>
 </body>
 </html>
