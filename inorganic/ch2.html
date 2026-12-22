@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>無機化学 第2章 金属｜NABLA</title>
-<meta name="description" content="無機化学 第2章「金属」。慶應義塾大学理工学部1・2年向けに、図解で定理・公式の意味と計算過程を解説します。">
+<meta name="description" content="慶應理工 無機化学（化学B前半） 第2章 金属。最密充填の積み重ね、配位数とすき間、面心立方格子と体心立方格子の占有率、自由電子から見た金属の性質を、図と動画で解説します。">
 <link rel="canonical" href="https://phys-math-lab.github.io/NABLA-site/inorganic/ch2.html">
 <meta property="og:title" content="無機化学 第2章 金属｜NABLA">
 <meta property="og:description" content="無機化学 第2章「金属」。慶應義塾大学理工学部1・2年向けに、図解で定理・公式の意味と計算過程を解説します。">
@@ -34,14 +34,479 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 .skip{position:absolute;left:16px;top:-80px;z-index:20;padding:10px 16px;background:#F2F5F8;color:#000000;font-weight:700;text-decoration:none}.skip:focus{top:12px}
 .tile:hover{background:#0F1A24!important}
 </style>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<style>
+.prose{font-size:17px;line-height:1.95;color:#C9D2DC}
+.prose p{margin:14px 0}
+.prose h3{font-weight:700;font-size:20px;line-height:1.5;color:#FFFFFF;margin:44px 0 6px}
+.prose strong{color:#FFFFFF}
+.prose ul,.prose ol{padding-left:1.4em;margin:12px 0}
+.prose li{margin:6px 0}
+.prose blockquote{margin:22px 0;padding:16px 22px;background:#091017;color:#D7DEE6}
+.prose blockquote p{margin:6px 0}
+.prose table{border-collapse:collapse;margin:22px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.prose th,.prose td{padding:10px 16px;border-bottom:1px solid #1E2A33;text-align:left;vertical-align:top}
+.prose th{color:#9AA6B2;font-weight:700}
+.prose details{margin:18px 0;padding:0 22px;background:#070C11}
+.prose summary{cursor:pointer;padding:14px 0;min-height:24px;color:#5CC0F2;font-weight:700}
+.prose summary:hover{text-decoration:underline;text-underline-offset:5px}
+.prose details[open]{padding-bottom:14px}
+.math-display{overflow-x:auto;overflow-y:hidden;margin:16px 0;padding:6px 0}
+.prose .katex-display{margin:0}.prose .katex{font-size:1.12em}
+.katex{font-size:1.07em;color:#F2F5F8}
+.goal blockquote{margin-top:28px}
+</style>
+<style>
+.fig{margin:26px auto 30px;padding:18px 18px 14px;background:#05080B}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:#B4BDC7}
+.fig-num{font-weight:700;color:#FFFFFF;margin-right:10px}
+.fig-img{background:#000000;padding:12px 12px 14px}
+.fig-img figcaption{padding:0 4px}
+.point{margin:26px 0 10px;padding:20px 24px 8px;background:#0B131B}
+.point-title{margin:0 0 6px !important;font-weight:700;font-size:17px;letter-spacing:.08em;color:#93E6DD}
+.point ul{margin:0 0 10px;padding-left:1.2em}
+.point li{margin:6px 0;font-size:18px;line-height:1.8;color:#E8ECF0}
+.lecture{margin:18px 0 22px;padding:18px 20px;background:#091017}
+.lecture p{margin:0}
+.lecture-tag{font-size:13px;font-weight:700;color:#93E6DD}
+.lecture-title{margin-top:2px !important;font-family:'Shippori Mincho',serif;font-weight:700;font-size:20px;color:#FFFFFF}
+.lecture-meta{margin-top:4px !important;font-size:14px;color:#A9B3BE}
+.lecture-toc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.lecture-toc li{display:flex;gap:14px;font-size:15px}
+.lecture-toc .ts{flex:none;min-width:44px;color:#8A95A2;font-variant-numeric:tabular-nums}
+button.ts{font:inherit;font-size:15px;background:none;border:0;padding:0;color:#5CC0F2;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+button.ts:hover{color:#9AD7F6}
+.lecture-toc a{color:#C3CBD4;text-decoration:none}.lecture-toc a:hover{color:#FFFFFF;text-decoration:underline}
+</style>
+<style>
+.sim{margin:22px 0 30px;padding:18px 18px 16px;background:#05080B}
+.sim figcaption{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.sim-title{font-weight:700;font-size:17px;color:#FFFFFF}
+.sim-cap{font-size:14px;line-height:1.7;color:#A9B3BE;margin:0}
+.sim-stage canvas{display:block;width:100%}
+.sim-stage canvas:focus-visible{outline:2px solid #3FB0DC;outline-offset:2px}
+.sim-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin-top:14px;font-size:14px;color:#C3CBD4}
+.sim-field{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:1 1 200px}
+.sim-field label{display:flex;justify-content:space-between;gap:12px}
+.sim-field output{color:#FFFFFF;font-variant-numeric:tabular-nums}
+.sim-field input[type=range]{width:100%;accent-color:#3FB0DC;min-height:24px}
+.sim-choice{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.sim-choice-label{width:100%}
+.sim-choice button,.sim-btn{font:inherit;font-size:14px;color:#C3CBD4;background:#161A1F;border:0;padding:8px 14px;min-height:36px;cursor:pointer}
+.sim-choice button[aria-pressed=true]{background:#3FB0DC;color:#05080B;font-weight:700}
+.sim-btn:hover,.sim-choice button:hover{color:#FFFFFF}
+.sim-choice button[aria-pressed=true]:hover{color:#05080B}
+.sim-check{flex-direction:row;align-items:center;gap:8px;min-width:0;flex:0 1 auto}
+.sim-check input{accent-color:#3FB0DC;width:18px;height:18px;margin:0}
+.sim-play{background:#E8ECF0;color:#05080B;font-weight:700}
+.sim-play:hover{color:#05080B;background:#FFFFFF}
+.sim-hint{width:100%;margin:0;font-size:13px;color:#8A95A2}
+.yt button:focus-visible{outline:2px solid #3FB0DC;outline-offset:-4px}
+.yt button:hover .yt-play{background:#FFFFFF}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 </head>
 <body>
 <div style="width: 100%; box-sizing: border-box; background: #000000; color: #E8ECF0; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif; font-size: 16px; line-height: 1.75">
 <a class="skip" href="#main">本文へスキップ</a><header style="position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.78); backdrop-filter: blur(14px)"><nav aria-label="サイト" style="max-width: 1160px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px"><a class="navlink" href="../index.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.04em"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</a><div style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px; font-weight: 500"><a class="navlink" href="../index.html#courses-b" style="padding: 8px 0">科目一覧</a><a class="navlink" href="../index.html#about-b" style="padding: 8px 0">NABLAについて</a></div></nav></header>
 <main id="main">
-<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#chem-b" style="color: #A9B3BE">化学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">無機化学</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第2章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #93E6DD">無機化学　第2章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">金属</h1><p class="status-note" style="margin: 14px 0 0; font-size: 14px; color: #8D99A6">本文は準備中です。先に、この章で扱う内容を公開しています。</p><section style="margin: 40px 0 56px; max-width: 820px"><h2 style="margin: 0 0 10px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #1A1D22"><li id="s2-1" style="display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid #1A1D22"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 18px; color: #E8ECF0">金属の結晶構造</span></li><li id="s2-2" style="display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid #1A1D22"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 18px; color: #E8ECF0">金属の性質</span></li></ol></section><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch1.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #93E6DD">前の章　第1章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">イオン結晶</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">無機化学 の目次に戻る</span></a><a class="tile" href="ch3.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: right"><span style="display: block; font-size: 13px; color: #93E6DD">次の章　第3章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">共有結合性結晶</span></a></nav></div></div>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#chem-b" style="color: #A9B3BE">化学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">無機化学</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第2章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #93E6DD">無機化学　第2章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">金属</h1><div style="display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 30px; align-items: flex-start"><div style="flex: 1.7 1 520px; min-width: 0"><div class="yt" data-id="zWsUa9InpCA" data-title="第2章 金属（連続講義 #2）" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #000000"><button type="button" aria-label="動画を再生：第2章 金属（連続講義 #2）" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: transparent; border: 0; padding: 0; cursor: pointer"><img src="../assets/img/thumbs/zWsUa9InpCA.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" class="yt-play" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(232,236,240,0.92); display: flex; align-items: center; justify-content: center"><svg width="27" height="27" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#000000"></path></svg></span></button></div><p style="margin: 8px 0 0; font-size: 14px; color: #C3CBD4">第2章 金属（連続講義 #2）</p><p style="margin: 10px 0 0; font-size: 13px; color: #8A95A2">再生ボタンを押すと YouTube の動画を読み込みます。</p></div><nav class="toc" aria-label="この章の目次" style="flex: 1 1 280px; min-width: 0"><h2 style="margin: 0 0 6px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none"><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s2-1" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">導入（金属結合）</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s2-2" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">最密充填の積み重ね</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s2-3" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.3</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">配位数とすき間</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s2-4" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.4</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">面心立方格子の占有率</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s2-5" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.5</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">体心立方格子</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s2-6" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.6</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">金属の性質</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s2-7" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">2.7</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">まとめ</span></a></li></ol></nav></div><div class="prose goal" style="margin-top: 40px; max-width: 820px"><div class="lecture">
+<p class="lecture-tag">連続講義 #2</p>
+<p class="lecture-title">金属</p>
+<p class="lecture-meta">範囲：2026年度テキスト p.7〜8　／　動画：約8分07秒</p>
+<ol class="lecture-toc">
+<li><button type="button" class="ts yt-jump" data-id="zWsUa9InpCA" data-t="0" aria-label="動画を 0:00 から再生">0:00</button><a href="#s2-1">導入（金属結合）</a></li>
+<li><button type="button" class="ts yt-jump" data-id="zWsUa9InpCA" data-t="47" aria-label="動画を 0:47 から再生">0:47</button><a href="#s2-2">最密充填の積み重ね</a></li>
+<li><button type="button" class="ts yt-jump" data-id="zWsUa9InpCA" data-t="136" aria-label="動画を 2:16 から再生">2:16</button><a href="#s2-3">配位数とすき間</a></li>
+<li><button type="button" class="ts yt-jump" data-id="zWsUa9InpCA" data-t="195" aria-label="動画を 3:15 から再生">3:15</button><a href="#s2-4">面心立方格子の占有率</a></li>
+<li><button type="button" class="ts yt-jump" data-id="zWsUa9InpCA" data-t="266" aria-label="動画を 4:26 から再生">4:26</button><a href="#s2-5">体心立方格子</a></li>
+<li><button type="button" class="ts yt-jump" data-id="zWsUa9InpCA" data-t="350" aria-label="動画を 5:50 から再生">5:50</button><a href="#s2-6">金属の性質</a></li>
+<li><button type="button" class="ts yt-jump" data-id="zWsUa9InpCA" data-t="445" aria-label="動画を 7:25 から再生">7:25</button><a href="#s2-7">まとめ</a></li>
+</ol>
+</div></div><div class="prose" style="margin-top: 24px; max-width: 820px"><section id="s2-1" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">2.1</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">導入（金属結合）</h2><p>化学Bの連続講義、第2章は金属です。テキストは7ページと8ページです。</p>
+<p>金属の原子は、外側の電子を放出して、陽イオンになりやすい性質があります。放出された電子は、特定の原子のものではなくなり、結晶の中を自由に動き回ります。この電子を、自由電子といいます。</p>
+<p>陽イオンの間を、自由電子が結び付けている結合が、金属結合です。自由電子はどの方向にも広がっているので、結合に方向性がありません。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/2-01-metallic-bond.webp" alt="規則正しく並んだ陽イオンのまわりに、自由電子が散らばっている図。中央の陽イオンから、8方向に矢印が出ている。" width="1600" height="860" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図2-1</span>金属結合。陽イオンの間を自由電子が動き回り、どの方向にも同じように結び付ける。</figcaption></figure>
+<p>方向性がないので、まわりにできるだけ多くの原子が集まったほうが安定です。だから金属は、球をぎっしり詰めたような構造になります。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>自由電子：結晶の中を動き回る電子</li>
+<li>金属結合：自由電子が陽イオンを結ぶ</li>
+<li>結合に方向性がない</li>
+<li>多くの原子に囲まれるほど安定</li>
+</ul>
+</div></section><section id="s2-2" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">2.2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">最密充填の積み重ね</h2><p>では、同じ大きさの球を、いちばん密に並べてみましょう。平面では、1つの球のまわりに6つの球が接します。この層を、A層と呼びます。</p>
+<p>2層目は、A層のくぼみの上に乗せます。くぼみは2種類あって、となりどうしのくぼみには、同時には乗せられません。片方の種類のくぼみに乗せた層を、B層と呼びます。</p>
+<p>大事なのは3層目です。置き方は2通りあります。1つ目は、A層の真上に置く方法です。A、B、A、Bと繰り返すこの積み方を、六方最密充填といいます。</p>
+<p>2つ目は、A層ともB層とも違う位置、残ったくぼみの上に置く方法です。この層をC層と呼びます。A、B、C、A、B、Cと繰り返すこの積み方を、立方最密充填といいます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/2-02-stacking.webp" alt="4つの図。1層目はA層で、1つの球に6つの球が接する。2層目はくぼみに乗せたB層。3層目がA層の真上なら六方最密充填、残ったくぼみの上なら立方最密充填。" width="1600" height="1600" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図2-2</span>最密充填の積み重ね（上から見た図）。3層目をA層の真上に置くか、残ったくぼみに置くかで分かれる。</figcaption></figure>
+<p>横から見て比べます。六方最密充填では、2層ごとに同じ位置に戻ります。立方最密充填では、3層ごとに同じ位置に戻ります。</p>
+<p>六方最密充填を切り出すと、六角柱の形になります。上と下の面がA層で、中の3個がB層です。</p>
+<p>立方最密充填は、面心立方格子と同じ構造です。立方体を、体対角線が縦になるように立ててみます。すると、下からA、B、C、Aと、層が重なっているのがわかります。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/2-03-hcp-fcc.webp" alt="左は上下の面がA層、中の3個がB層の六角柱。右は体対角線を縦にした面心立方格子で、下からA、B、C、Aの層が重なっている。" width="1600" height="1040" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図2-3</span>左：六方最密充填の六角柱。右：面心立方格子を体対角線が縦になるように立てると、A, B, C, A の層が見える。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>平面では6個が接する</li>
+<li>2層目：くぼみに乗せる（B層）</li>
+<li>ABAB…：六方最密充填（h.c.p.）</li>
+<li>ABCABC…：立方最密充填（c.c.p.）</li>
+<li>h.c.p.：2層で元の位置</li>
+<li>c.c.p.：3層で元の位置</li>
+<li>六角柱：上下がA層、中がB層</li>
+<li>c.c.p. ＝ 面心立方（f.c.c.）</li>
+<li>層は体対角線に垂直</li>
+</ul>
+</div></section><section id="s2-3" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">2.3</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">配位数とすき間</h2><p>配位数は、どちらの最密充填でも12です。同じ層に6個、上の層に3個、下の層に3個。合わせて12個です。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/2-04-cn12.webp" alt="中央の原子から、同じ層の6個、上の層の3個、下の層の3個に線が伸びている図。" width="1600" height="840" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図2-4</span>最密充填の配位数。同じ層に6個、上の層に3個、下の層に3個で12個。</figcaption></figure>
+<p>面心立方格子でも確かめます。単位格子を2つ並べて、境目の面の中心にある原子を見ます。同じ面の頂点に4個。左の格子の、面の中心に4個。右の格子にも4個。やはり12個です。</p>
+<p>最密に詰めても、球の間にはすき間が残ります。4個の球に囲まれたすき間を、四面体間隙といいます。6個の球に囲まれたすき間を、八面体間隙といいます。</p>
+<p>第1章で、イオンの半径比の境目が、0.225と0.414でした。これは、四面体間隙と八面体間隙に、ちょうど入る球の大きさです。忘れた人は、<a href="ch1.html">第1章</a>の動画を見直してみてください。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/2-05-interstice.webp" alt="左は4個の球に囲まれた四面体間隙で、入る球は半径の0.225倍。右は6個の球に囲まれた八面体間隙で、0.414倍。" width="1600" height="880" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図2-5</span>四面体間隙と八面体間隙。桃色の球が、ちょうど入る大きさ。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>配位数：6＋3＋3＝12</li>
+<li>f.c.c. でも 4＋4＋4＝12</li>
+<li>四面体間隙：4個に囲まれる</li>
+<li>八面体間隙：6個に囲まれる</li>
+<li>四面体間隙：半径の 0.225 倍</li>
+<li>八面体間隙：半径の 0.414 倍</li>
+</ul>
+</div></section><section id="s2-4" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">2.4</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">面心立方格子の占有率</h2><p>単位格子の体積のうち、原子が占める割合を、占有率、または充填率といいます。面心立方格子の占有率を求めましょう。手順は、原子の数、半径と一辺の関係、体積の割り算の3つです。</p>
+<p>まず、原子の数です。頂点に8個、面の上に6個あります。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>×</mo><mn>8</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>6</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{1}{8}\times 8+\frac{1}{2}\times 6=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">8</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> 個です。</p>
+<p>次に、半径と一辺の関係です。原子は、面の対角線の上で接しています。対角線の長さは、半径の4倍です。これが一辺の <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> 倍なので、一辺は、半径の <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">2\sqrt{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> 倍です。</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><mi>r</mi><mo>=</mo><msqrt><mn>2</mn></msqrt><mtext> </mtext><mi>a</mi><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mi>a</mi><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mtext> </mtext><mi>r</mi></mrow><annotation encoding="application/x-tex">4r=\sqrt{2}\,a\quad\Rightarrow\quad a=2\sqrt{2}\,r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.0839em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.0839em;"></span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span></div>
+<p>最後に、体積の割り算です。単位格子の体積は、一辺の3乗です。原子4個の体積は、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\frac{4}{3}\pi r^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span> の4倍です。割り算すると、半径が消えて、0.740になります。つまり、74パーセントが原子で埋まっています。</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mn>1</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msup><mi>a</mi><mn>3</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mtext> </mtext><mi>r</mi><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo>=</mo><mn>16</mn><msqrt><mn>2</mn></msqrt><mtext> </mtext><msup><mi>r</mi><mn>3</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mn>2</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>4</mn><mo>×</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mo>=</mo><mfrac><mn>16</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mi>π</mi><mrow><mn>3</mn><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>=</mo><mn>0.740</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+V_1&amp;=a^3=(2\sqrt{2}\,r)^3=16\sqrt{2}\,r^3\\[8pt]
+V_2&amp;=4\times\frac{4}{3}\pi r^3=\frac{16}{3}\pi r^3\\[8pt]
+\frac{V_2}{V_1}&amp;=\frac{\pi}{3\sqrt{2}}=0.740
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:7.4879em;vertical-align:-3.4939em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.9939em;"><span style="top:-6.3982em;"><span class="pstrut" style="height:3.3603em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.6167em;"><span class="pstrut" style="height:3.3603em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-0.7964em;"><span class="pstrut" style="height:3.3603em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.4939em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.9939em;"><span style="top:-6.3982em;"><span class="pstrut" style="height:3.3603em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">16</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span><span style="top:-3.6167em;"><span class="pstrut" style="height:3.3603em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">16</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span><span style="top:-0.7964em;"><span class="pstrut" style="height:3.3603em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.2028em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0.740</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.4939em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p>六方最密充填も、層の詰まり方は同じなので、占有率は同じ74パーセントです。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>占有率：原子の体積 ÷ 格子の体積</li>
+<li>原子の数：4個</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>r</mi><mo>=</mo><msqrt><mn>2</mn></msqrt><mtext> </mtext><mi>a</mi></mrow><annotation encoding="application/x-tex">4r=\sqrt{2}\,a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span></span></span></span></li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mtext> </mtext><mi>r</mi></mrow><annotation encoding="application/x-tex">a=2\sqrt{2}\,r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></li>
+<li>占有率：0.740（74.0 %）</li>
+<li>h.c.p. も c.c.p. も 74.0 %</li>
+</ul>
+</div></section><section id="s2-5" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">2.5</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">体心立方格子</h2><p>次は、体心立方格子です。立方体の頂点と中心に、原子があります。これは、最密充填ではありません。</p>
+<p>原子の数は、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>×</mo><mn>8</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\frac{1}{8}\times 8+1=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">8</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> 個です。中心の原子にいちばん近いのは、頂点の8個です。だから、配位数は8です。</p>
+<p>2番目に近い原子も見ておきます。となりの単位格子の中心にある6個です。距離は、一辺の長さと同じです。いちばん近い原子との差は、わずか15パーセントほどです。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/2-06-bcc-neighbors.webp" alt="中央の原子から、頂点の8個と、隣の単位格子の中心にある6個へ線が伸びている図。距離は第1近接が0.87a、第2近接がa。" width="1600" height="880" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図2-6</span>体心立方格子の第1近接（青）と第2近接（桃）。</figcaption></figure>
+<p>体心立方格子では、原子は体対角線の上で接しています。体対角線の長さは、半径の4倍です。これが一辺の <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> 倍なので、一辺は、半径の <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>4</mn><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{4}{\sqrt{3}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.3831em;vertical-align:-0.538em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.551em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9128em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mtight">3</span></span></span><span style="top:-2.8728em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1272em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.538em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> 倍です。</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><mi>r</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><mtext> </mtext><mi>a</mi><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mi>a</mi><mo>=</mo><mfrac><mn>4</mn><msqrt><mn>3</mn></msqrt></mfrac><mtext> </mtext><mi>r</mi></mrow><annotation encoding="application/x-tex">4r=\sqrt{3}\,a\quad\Rightarrow\quad a=\frac{4}{\sqrt{3}}\,r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.0839em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2514em;vertical-align:-0.93em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.2028em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span></div>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/2-07-contact.webp" alt="左は面心立方格子の1つの面、右は体心立方格子を体対角線を含む面で切った図。対角線の上に r、2r、r が並ぶ。" width="1600" height="980" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図2-7</span>原子が接しているところ。面心立方は面の対角線、体心立方は体対角線で、どちらも長さが <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">4r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> になる。</figcaption></figure>
+<p>同じように体積を割り算すると、0.680になります。最密充填の74パーセントより、少しすき間の多い構造です。</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mn>1</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msup><mi>a</mi><mn>3</mn></msup><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mn>4</mn><msqrt><mn>3</mn></msqrt></mfrac><mtext> </mtext><mi>r</mi><mo fence="true">)</mo></mrow><mn>3</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mn>2</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt><mtext> </mtext><mi>π</mi></mrow><mn>8</mn></mfrac><mo>=</mo><mn>0.680</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+V_1&amp;=a^3=\left(\frac{4}{\sqrt{3}}\,r\right)^3\\[8pt]
+V_2&amp;=2\times\frac{4}{3}\pi r^3\\[8pt]
+\frac{V_2}{V_1}&amp;=\frac{\sqrt{3}\,\pi}{8}=0.680
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:8.3157em;vertical-align:-3.9078em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:4.4078em;"><span style="top:-6.4078em;"><span class="pstrut" style="height:3.654em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.6264em;"><span class="pstrut" style="height:3.654em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-0.5822em;"><span class="pstrut" style="height:3.654em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.9078em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:4.4078em;"><span style="top:-6.4078em;"><span class="pstrut" style="height:3.654em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.2028em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.654em;"><span style="top:-3.9029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span><span style="top:-3.6264em;"><span class="pstrut" style="height:3.654em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span><span style="top:-0.5822em;"><span class="pstrut" style="height:3.654em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5842em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0.680</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.9078em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p>3つの構造を表にまとめます。面心立方と六方最密は、配位数が12で、占有率が74パーセントです。体心立方は、配位数が8で、占有率が68パーセントです。例えば、銅は面心立方、マグネシウムは六方最密、ナトリウムは体心立方の構造をとります。</p>
+<table>
+<thead>
+<tr>
+<th>構造</th>
+<th>配位数</th>
+<th>接するところ</th>
+<th>占有率</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>面心立方（f.c.c.）</td>
+<td>12</td>
+<td>面の対角線</td>
+<td>74.0 %</td>
+<td>Cu, Ag, Al</td>
+</tr>
+<tr>
+<td>六方最密（h.c.p.）</td>
+<td>12</td>
+<td>同じ層のとなり</td>
+<td>74.0 %</td>
+<td>Mg, Zn</td>
+</tr>
+<tr>
+<td>体心立方（b.c.c.）</td>
+<td>8</td>
+<td>体対角線</td>
+<td>68.0 %</td>
+<td>Na, K, Fe</td>
+</tr>
+</tbody></table>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>b.c.c.：最密充填ではない</li>
+<li>原子の数：2個</li>
+<li>配位数：8</li>
+<li>第1近接：8個</li>
+<li>第2近接：6個</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>r</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><mtext> </mtext><mi>a</mi></mrow><annotation encoding="application/x-tex">4r=\sqrt{3}\,a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span></span></span></span></li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>r</mi></mrow><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">a=\frac{4r}{\sqrt{3}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3831em;vertical-align:-0.538em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.551em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9128em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mtight">3</span></span></span><span style="top:-2.8728em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1272em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.538em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></li>
+<li>占有率：0.680（68.0 %）</li>
+</ul>
+</div></section><section id="s2-6" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">2.6</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">金属の性質</h2><p>ここからは、金属の性質です。金属の性質の多くは、自由電子で説明できます。</p>
+<p>まず、融点です。室温に近いものから、とても高いものまで、幅広くあります。例えば水銀は、マイナス39度で、室温では液体です。タングステンの融点は、3400度を超えます。</p>
+<table>
+<thead>
+<tr>
+<th>金属</th>
+<th>融点（℃）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>水銀 Hg</td>
+<td>−39</td>
+</tr>
+<tr>
+<td>ナトリウム Na</td>
+<td>98</td>
+</tr>
+<tr>
+<td>銅 Cu</td>
+<td>1085</td>
+</tr>
+<tr>
+<td>鉄 Fe</td>
+<td>1538</td>
+</tr>
+<tr>
+<td>タングステン W</td>
+<td>3422</td>
+</tr>
+</tbody></table>
+<p>昇華熱は、共有結合でできた炭素よりは小さいものが多いですが、かなり大きいものもあります。密度は、原子がぎっしり詰まっているので、大きいものが多くなります。</p>
+<p>電気伝導性と熱伝導性は、どちらも大きくなります。電圧をかけると、自由電子がいっせいに動いて、電気を運びます。熱も、自由電子が運びます。移動できる電子がないイオン結晶とは、ここが大きく違います。</p>
+<p>金属には、金属光沢があります。可視光が当たると、自由電子が光に合わせてゆれて、光をよく反射するからです。</p>
+<p>金属は、たたくと広がり、引っ張ると伸びます。これを、展性と延性といいます。イオン結晶は、1個分ずれると、同じ符号のイオンが反発して割れました。金属は、層がずれても、自由電子が結び付けたままなので、割れずに変形します。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/2-08-malleability.webp" alt="左のイオン結晶は、ずれた境目で同じ符号のイオンが反発して割れる。右の金属は、層がずれても自由電子が陽イオンを結び付けている。" width="1600" height="860" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図2-8</span>ずれたときの違い。イオン結晶は反発して割れ、金属は自由電子が結び付けたまま変形する。</figcaption></figure>
+<p>最後は、溶解性です。金属は、一般に溶媒には溶けません。ただし、液体の金属には溶けます。例えば、水銀に溶けると、アマルガムという合金になります。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>鍵は自由電子</li>
+<li>融点：低いものから高いものまで</li>
+<li>昇華熱：かなり大きいものもある</li>
+<li>密度：大きいものが多い</li>
+<li>電気伝導性：大きい</li>
+<li>熱伝導性：大きい</li>
+<li>金属光沢：自由電子が光を反射</li>
+<li>展性・延性に富む</li>
+<li>ずれても結合が切れにくい</li>
+<li>一般の溶媒：溶けない</li>
+<li>液体の金属：溶ける（アマルガム）</li>
+</ul>
+</div></section><section id="s2-7" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">2.7</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">まとめ</h2><p>今回のまとめです。最密充填には、ABABの六方最密充填と、ABCABCの立方最密充填があります。どちらも、配位数は12、占有率は74パーセントです。</p>
+<p>占有率の計算では、原子がどこで接しているかを見ます。面心立方は面の対角線、体心立方は体対角線です。</p>
+<p>金属の性質は、自由電子がつくります。電気と熱をよく伝え、光沢があり、割れずに変形します。次回は第3章、共有結合性結晶を学びます。おつかれさまでした。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>最密充填：配位数 12、74.0 %</li>
+<li>f.c.c.：面の対角線で接する</li>
+<li>b.c.c.：体対角線で接する</li>
+<li>性質の鍵：自由電子</li>
+</ul>
+</div></section></div><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch1.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #93E6DD">前の章　第1章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">イオン結晶</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">無機化学 の目次に戻る</span></a><a class="tile" href="ch3.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: right"><span style="display: block; font-size: 13px; color: #93E6DD">次の章　第3章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">共有結合性結晶</span></a></nav></div></div>
 </main>
 <footer style="border-top: 1px solid #1A1D22"><div style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; font-size: 14px; color: #A9B3BE"><span style="display: flex; align-items: center; gap: 8px; color: #E8ECF0; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.04em"><svg width="20" height="20" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</span><span style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="../index.html#about-b" style="color: #A9B3BE">NABLAについて</a><a href="../index.html#operator-b" style="color: #A9B3BE">運営者情報</a><a href="../index.html#contact-b" style="color: #A9B3BE">お問い合わせ</a><a href="../updates/" style="color: #A9B3BE">更新履歴</a><a href="../index.html#privacy-b" style="color: #A9B3BE">プライバシーポリシー</a></span><span>学生が自主的に運営する非公式の学習サイト</span></div></footer>
 </div>
+<script src="../assets/js/nabla-sims.js" defer></script>
+<script>(function(){function fit(){document.querySelectorAll(".math-display").forEach(function(d){var k=d.querySelector(".katex-display");if(!k)return;k.style.fontSize="";var w=d.clientWidth,s=k.scrollWidth;if(s>w+1){var r=Math.max(.78,w/s);k.style.fontSize=(r*100).toFixed(1)+"%"}})}window.addEventListener("load",fit);window.addEventListener("resize",fit)})()</script>
 </body>
 </html>

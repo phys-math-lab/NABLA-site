@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>無機化学 第3章 共有結合性結晶｜NABLA</title>
-<meta name="description" content="無機化学 第3章「共有結合性結晶」。慶應義塾大学理工学部1・2年向けに、図解で定理・公式の意味と計算過程を解説します。">
+<meta name="description" content="慶應理工 無機化学（化学B前半） 第3章 共有結合性結晶。ダイヤモンド型の構造、エネルギーバンド、導体・半導体・絶縁体、n型とp型の半導体、pn接合と整流作用、LEDを、図と動画で解説します。">
 <link rel="canonical" href="https://phys-math-lab.github.io/NABLA-site/inorganic/ch3.html">
 <meta property="og:title" content="無機化学 第3章 共有結合性結晶｜NABLA">
 <meta property="og:description" content="無機化学 第3章「共有結合性結晶」。慶應義塾大学理工学部1・2年向けに、図解で定理・公式の意味と計算過程を解説します。">
@@ -34,14 +34,258 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 .skip{position:absolute;left:16px;top:-80px;z-index:20;padding:10px 16px;background:#F2F5F8;color:#000000;font-weight:700;text-decoration:none}.skip:focus{top:12px}
 .tile:hover{background:#0F1A24!important}
 </style>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<style>
+.prose{font-size:17px;line-height:1.95;color:#C9D2DC}
+.prose p{margin:14px 0}
+.prose h3{font-weight:700;font-size:20px;line-height:1.5;color:#FFFFFF;margin:44px 0 6px}
+.prose strong{color:#FFFFFF}
+.prose ul,.prose ol{padding-left:1.4em;margin:12px 0}
+.prose li{margin:6px 0}
+.prose blockquote{margin:22px 0;padding:16px 22px;background:#091017;color:#D7DEE6}
+.prose blockquote p{margin:6px 0}
+.prose table{border-collapse:collapse;margin:22px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.prose th,.prose td{padding:10px 16px;border-bottom:1px solid #1E2A33;text-align:left;vertical-align:top}
+.prose th{color:#9AA6B2;font-weight:700}
+.prose details{margin:18px 0;padding:0 22px;background:#070C11}
+.prose summary{cursor:pointer;padding:14px 0;min-height:24px;color:#5CC0F2;font-weight:700}
+.prose summary:hover{text-decoration:underline;text-underline-offset:5px}
+.prose details[open]{padding-bottom:14px}
+.math-display{overflow-x:auto;overflow-y:hidden;margin:16px 0;padding:6px 0}
+.prose .katex-display{margin:0}.prose .katex{font-size:1.12em}
+.katex{font-size:1.07em;color:#F2F5F8}
+.goal blockquote{margin-top:28px}
+</style>
+<style>
+.fig{margin:26px auto 30px;padding:18px 18px 14px;background:#05080B}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:#B4BDC7}
+.fig-num{font-weight:700;color:#FFFFFF;margin-right:10px}
+.fig-img{background:#000000;padding:12px 12px 14px}
+.fig-img figcaption{padding:0 4px}
+.point{margin:26px 0 10px;padding:20px 24px 8px;background:#0B131B}
+.point-title{margin:0 0 6px !important;font-weight:700;font-size:17px;letter-spacing:.08em;color:#93E6DD}
+.point ul{margin:0 0 10px;padding-left:1.2em}
+.point li{margin:6px 0;font-size:18px;line-height:1.8;color:#E8ECF0}
+.lecture{margin:18px 0 22px;padding:18px 20px;background:#091017}
+.lecture p{margin:0}
+.lecture-tag{font-size:13px;font-weight:700;color:#93E6DD}
+.lecture-title{margin-top:2px !important;font-family:'Shippori Mincho',serif;font-weight:700;font-size:20px;color:#FFFFFF}
+.lecture-meta{margin-top:4px !important;font-size:14px;color:#A9B3BE}
+.lecture-toc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.lecture-toc li{display:flex;gap:14px;font-size:15px}
+.lecture-toc .ts{flex:none;min-width:44px;color:#8A95A2;font-variant-numeric:tabular-nums}
+button.ts{font:inherit;font-size:15px;background:none;border:0;padding:0;color:#5CC0F2;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+button.ts:hover{color:#9AD7F6}
+.lecture-toc a{color:#C3CBD4;text-decoration:none}.lecture-toc a:hover{color:#FFFFFF;text-decoration:underline}
+</style>
+<style>
+.sim{margin:22px 0 30px;padding:18px 18px 16px;background:#05080B}
+.sim figcaption{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.sim-title{font-weight:700;font-size:17px;color:#FFFFFF}
+.sim-cap{font-size:14px;line-height:1.7;color:#A9B3BE;margin:0}
+.sim-stage canvas{display:block;width:100%}
+.sim-stage canvas:focus-visible{outline:2px solid #3FB0DC;outline-offset:2px}
+.sim-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin-top:14px;font-size:14px;color:#C3CBD4}
+.sim-field{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:1 1 200px}
+.sim-field label{display:flex;justify-content:space-between;gap:12px}
+.sim-field output{color:#FFFFFF;font-variant-numeric:tabular-nums}
+.sim-field input[type=range]{width:100%;accent-color:#3FB0DC;min-height:24px}
+.sim-choice{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.sim-choice-label{width:100%}
+.sim-choice button,.sim-btn{font:inherit;font-size:14px;color:#C3CBD4;background:#161A1F;border:0;padding:8px 14px;min-height:36px;cursor:pointer}
+.sim-choice button[aria-pressed=true]{background:#3FB0DC;color:#05080B;font-weight:700}
+.sim-btn:hover,.sim-choice button:hover{color:#FFFFFF}
+.sim-choice button[aria-pressed=true]:hover{color:#05080B}
+.sim-check{flex-direction:row;align-items:center;gap:8px;min-width:0;flex:0 1 auto}
+.sim-check input{accent-color:#3FB0DC;width:18px;height:18px;margin:0}
+.sim-play{background:#E8ECF0;color:#05080B;font-weight:700}
+.sim-play:hover{color:#05080B;background:#FFFFFF}
+.sim-hint{width:100%;margin:0;font-size:13px;color:#8A95A2}
+.yt button:focus-visible{outline:2px solid #3FB0DC;outline-offset:-4px}
+.yt button:hover .yt-play{background:#FFFFFF}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 </head>
 <body>
 <div style="width: 100%; box-sizing: border-box; background: #000000; color: #E8ECF0; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif; font-size: 16px; line-height: 1.75">
 <a class="skip" href="#main">本文へスキップ</a><header style="position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.78); backdrop-filter: blur(14px)"><nav aria-label="サイト" style="max-width: 1160px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px"><a class="navlink" href="../index.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.04em"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</a><div style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px; font-weight: 500"><a class="navlink" href="../index.html#courses-b" style="padding: 8px 0">科目一覧</a><a class="navlink" href="../index.html#about-b" style="padding: 8px 0">NABLAについて</a></div></nav></header>
 <main id="main">
-<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#chem-b" style="color: #A9B3BE">化学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">無機化学</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第3章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #93E6DD">無機化学　第3章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">共有結合性結晶</h1><p class="status-note" style="margin: 14px 0 0; font-size: 14px; color: #8D99A6">本文は準備中です。先に、この章で扱う内容を公開しています。</p><section style="margin: 40px 0 56px; max-width: 820px"><h2 style="margin: 0 0 10px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #1A1D22"><li id="s3-1" style="display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid #1A1D22"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 18px; color: #E8ECF0">共有結合性結晶の構造と性質</span></li><li id="s3-2" style="display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid #1A1D22"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 18px; color: #E8ECF0">エネルギーバンド構造から見た導体・半導体・絶縁体</span></li></ol></section><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch2.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #93E6DD">前の章　第2章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">金属</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">無機化学 の目次に戻る</span></a><a class="tile" href="ch4.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: right"><span style="display: block; font-size: 13px; color: #93E6DD">次の章　第4章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">分子結晶</span></a></nav></div></div>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#chem-b" style="color: #A9B3BE">化学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">無機化学</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第3章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #93E6DD">無機化学　第3章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">共有結合性結晶</h1><div style="display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 30px; align-items: flex-start"><div style="flex: 1.7 1 520px; min-width: 0"><div class="yt" data-id="xt99zo91ZBA" data-title="第3章 共有結合性結晶（連続講義 #3）" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #000000"><button type="button" aria-label="動画を再生：第3章 共有結合性結晶（連続講義 #3）" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: transparent; border: 0; padding: 0; cursor: pointer"><img src="../assets/img/thumbs/xt99zo91ZBA.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" class="yt-play" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(232,236,240,0.92); display: flex; align-items: center; justify-content: center"><svg width="27" height="27" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#000000"></path></svg></span></button></div><p style="margin: 8px 0 0; font-size: 14px; color: #C3CBD4">第3章 共有結合性結晶（連続講義 #3）</p><p style="margin: 10px 0 0; font-size: 13px; color: #8A95A2">再生ボタンを押すと YouTube の動画を読み込みます。</p></div><nav class="toc" aria-label="この章の目次" style="flex: 1 1 280px; min-width: 0"><h2 style="margin: 0 0 6px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none"><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s3-1" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">ダイヤモンド型の構造</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s3-2" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">エネルギーバンド</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s3-3" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.3</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">導体・半導体・絶縁体</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s3-4" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.4</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">真性半導体と温度</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s3-5" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.5</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">不純物半導体</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s3-6" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.6</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">p-n接合と整流作用</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s3-7" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.7</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">トランジスターとLED</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s3-8" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">3.8</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">まとめ</span></a></li></ol></nav></div><div class="prose goal" style="margin-top: 40px; max-width: 820px"><div class="lecture">
+<p class="lecture-tag">連続講義 #3</p>
+<p class="lecture-title">共有結合性結晶</p>
+<p class="lecture-meta">範囲：2026年度テキスト p.9〜12　／　動画：約8分34秒</p>
+<ol class="lecture-toc">
+<li><button type="button" class="ts yt-jump" data-id="xt99zo91ZBA" data-t="0" aria-label="動画を 0:00 から再生">0:00</button><a href="#s3-1">ダイヤモンド型の構造</a></li>
+<li><button type="button" class="ts yt-jump" data-id="xt99zo91ZBA" data-t="89" aria-label="動画を 1:29 から再生">1:29</button><a href="#s3-2">エネルギーバンド</a></li>
+<li><button type="button" class="ts yt-jump" data-id="xt99zo91ZBA" data-t="178" aria-label="動画を 2:58 から再生">2:58</button><a href="#s3-3">導体・半導体・絶縁体</a></li>
+<li><button type="button" class="ts yt-jump" data-id="xt99zo91ZBA" data-t="224" aria-label="動画を 3:44 から再生">3:44</button><a href="#s3-4">真性半導体と温度</a></li>
+<li><button type="button" class="ts yt-jump" data-id="xt99zo91ZBA" data-t="270" aria-label="動画を 4:30 から再生">4:30</button><a href="#s3-5">不純物半導体</a></li>
+<li><button type="button" class="ts yt-jump" data-id="xt99zo91ZBA" data-t="358" aria-label="動画を 5:58 から再生">5:58</button><a href="#s3-6">p-n接合と整流作用</a></li>
+<li><button type="button" class="ts yt-jump" data-id="xt99zo91ZBA" data-t="434" aria-label="動画を 7:14 から再生">7:14</button><a href="#s3-7">トランジスターとLED</a></li>
+<li><button type="button" class="ts yt-jump" data-id="xt99zo91ZBA" data-t="471" aria-label="動画を 7:51 から再生">7:51</button><a href="#s3-8">まとめ</a></li>
+</ol>
+</div></div><div class="prose" style="margin-top: 24px; max-width: 820px"><section id="s3-1" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">3.1</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">ダイヤモンド型の構造</h2><p>化学Bの連続講義、第3章は共有結合性結晶です。テキストは9ページから12ページです。</p>
+<p>共有結合性結晶は、原子が共有結合で次々とつながった結晶です。代表は、ダイヤモンドです。炭素だけでなく、ケイ素、ゲルマニウム、スズも、このダイヤモンド型の構造をとります。</p>
+<p>まず、結合のもとになる軌道を見ます。炭素原子の外側の電子は、2sに2個、2pに2個です。ダイヤモンドでは、2sと2pが混ざって、同じ形の4つの軌道になります。これが、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> 混成軌道です。電子は1個ずつ入ります。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-01-sp3.webp" alt="炭素原子の1s、2s、2pの電子配置と、ダイヤモンドで2sと3つの2pが混ざってできる4つのsp3混成軌道。4つの軌道に電子が1個ずつ入っている。" width="1600" height="740" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-1</span>炭素の電子配置と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> 混成軌道。</figcaption></figure>
+<p>4つの軌道は、正四面体の頂点の方向を向いています。それぞれの方向で、となりの炭素と電子を1個ずつ出し合って、共有結合をつくります。</p>
+<p>共有結合には、方向性があります。だから、ぎっしり詰めることができず、六角形のすき間の多い構造になります。占有率は、わずか34パーセントです。方向性のないイオン結晶や金属とは、ここが違います。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-02-diamond.webp" alt="ダイヤモンド型の単位格子の図。1つの原子が正四面体の4方向に結合し、6個の原子が六角形の輪をつくる。占有率は34%。" width="1600" height="880" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-2</span>ダイヤモンド型の単位格子。橙色の原子が、六角形のすき間をつくっている。</figcaption></figure>
+<p>この構造は、第1章で見た閃亜鉛鉱型と同じ形です。硫化亜鉛の亜鉛と硫黄を、どちらも炭素に置き換えると、ダイヤモンドになります。硫化亜鉛は共有結合性がとても高いので、共有結合性結晶と見なすこともできます。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>ダイヤモンド型：C, Si, Ge, Sn</li>
+<li>2s ＋ 2p×3 → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">3</span></span></span></span></span></span></span></span></span></span></span></span>×4</li>
+<li>電子は1個ずつ</li>
+<li>正四面体の4方向に結合</li>
+<li>結合に方向性がある</li>
+<li>すき間が多い（34 %）</li>
+<li>ZnS の Zn と S を C に → ダイヤモンド</li>
+</ul>
+</div></section><section id="s3-2" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">3.2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">エネルギーバンド</h2><p>ここからは、電気の通しやすさを、電子のエネルギーで考えます。原子1個では、電子のエネルギー準位は、とびとびの値になります。例えばナトリウムでは、いちばん外側の電子が3sに1個入っています。</p>
+<p>ナトリウム原子を、2個、3個、4個とつなげていきます。すると、3sの準位が、原子の数だけ分かれます。結晶では原子の数が非常に多いので、準位の間隔がとても狭くなり、つながった帯のように見えます。これを、エネルギーバンドといいます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-03-energy-band.webp" alt="原子が1個、2個、3個、4個と増えるにつれて3s準位が分かれ、結晶ではつながった帯になる図。下半分に電子が入っている。" width="1600" height="860" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-3</span>ナトリウムの 3s 準位が、原子の数だけ分かれて帯になる。</figcaption></figure>
+<p>電子が詰まっている帯を、価電子帯といいます。その上にある、電子がほとんど入っていない帯を、伝導帯といいます。2つの帯の間は、電子が入れない禁制帯です。この幅を、バンドギャップといいます。</p>
+<p>劇場の座席にたとえてみます。価電子帯は、満員の1階席です。満員だと、だれも動けません。伝導帯は、がら空きの2階席です。2階に上がった人は、自由に動けます。1階にできた空席も、となりの人が順番に移ると、空席が動いていくように見えます。</p>
+<p>電子でも同じです。電子がエネルギーをもらって伝導帯に上がると、自由に動ける伝導電子になります。価電子帯には、電子の抜けた穴が残ります。この穴を、正孔といいます。正孔は、プラスの電荷をもつ粒子のようにふるまいます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-04-band-gap.webp" alt="下に電子の詰まった価電子帯、上に伝導帯、間に電子の入れない禁制帯。電子が1個伝導帯に上がり、もとの場所に正孔が残っている。" width="1600" height="880" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-4</span>価電子帯・禁制帯・伝導帯。電子が伝導帯に上がると、価電子帯に正孔が残る。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>原子：エネルギー準位はとびとび</li>
+<li>準位が原子の数だけ分かれる</li>
+<li>結晶：つながった帯（バンド）</li>
+<li>価電子帯：電子が詰まっている</li>
+<li>伝導帯：電子がほとんどない</li>
+<li>バンドギャップ <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">E_g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>：間の幅</li>
+<li>満員だと動けない</li>
+<li>上がった電子と空席が動ける</li>
+<li>伝導電子：伝導帯に上がった電子</li>
+<li>正孔：電子の抜けた穴（＋）</li>
+</ul>
+</div></section><section id="s3-3" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">3.3</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">導体・半導体・絶縁体</h2><p>バンドギャップの大きさで、物質を3つに分けられます。導体は、ギャップがなく、電子がすぐに動けます。半導体は、ギャップが小さく、熱のエネルギーで一部の電子が上がれます。絶縁体は、ギャップが大きく、電子はほとんど上がれません。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-05-three-types.webp" alt="導体はギャップがなく、半導体はギャップが小さくて一部の電子が上がり、絶縁体はギャップが大きくて電子がほとんど上がれない。" width="1600" height="920" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-5</span>導体・半導体・絶縁体の違い。バンドギャップの大きさで分かれる。</figcaption></figure>
+<p>14族の元素で比べます。炭素、ケイ素、ゲルマニウム、スズの順に、バンドギャップが小さくなります。それにつれて、電気の通しやすさは、けた違いに大きくなります。</p>
+<table>
+<thead>
+<tr>
+<th>物質</th>
+<th>バンドギャップ（kJ/mol）</th>
+<th>比電導度（S/cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>炭素 C（ダイヤモンド）</td>
+<td>480</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-14}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">14</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>ケイ素 Si</td>
+<td>117</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times 10^{-6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>ゲルマニウム Ge</td>
+<td>76</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.2\times 10^{-2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2.2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>スズ Sn（α）</td>
+<td>7.5</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">1\times 10^{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>この順に、外側の電子は離れやすくなり、陽イオンになりやすくなります。つまり、金属結合をつくる傾向が強くなります。だから、金属と非金属の中間にある半金属は、半導体の性質を示します。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>導体：ギャップなし</li>
+<li>半導体：小さい</li>
+<li>絶縁体：大きい</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">E_g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> が小さい → 伝導性が大きい</li>
+<li>下の周期ほど金属に近づく</li>
+<li>半金属：半導体の性質</li>
+</ul>
+</div></section><section id="s3-4" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">3.4</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">真性半導体と温度</h2><p>純粋な物質のままで、半導体の性質を示すものを、真性半導体といいます。ケイ素やゲルマニウムです。電子が1個上がると、正孔も1個できます。だから、電子と正孔の数は、いつも同じです。</p>
+<p>温度を上げると、熱のエネルギーで伝導帯に上がる電子が増えます。だから半導体は、温度を上げると、電気を通しやすくなります。</p>
+<p>金属は、逆です。金属には、もともと自由電子がたくさんあります。温度を上げると、陽イオンの振動が激しくなって、自由電子の流れをじゃまします。だから金属は、温度を上げると、電気を通しにくくなります。この違いは、しっかり区別しておきましょう。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-06-temperature.webp" alt="横軸が温度、縦軸が電気の通しやすさの2つのグラフ。金属は右下がり、半導体は右上がり。" width="1600" height="760" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-6</span>温度を上げたときの、電気の通しやすさ。金属は下がり、半導体は上がる。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>真性半導体：純物質で半導体</li>
+<li>電子の数 ＝ 正孔の数</li>
+<li>半導体：温度↑ → 伝導性↑</li>
+<li>金属：温度↑ → 伝導性↓</li>
+</ul>
+</div></section><section id="s3-5" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">3.5</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">不純物半導体</h2><p>真性半導体に、ほんの少しだけ別の元素を加えると、電気の通しやすさを大きく変えられます。これを、不純物半導体といいます。n型とp型の、2種類があります。</p>
+<p>n型半導体は、ケイ素のような14族の結晶に、リンのような15族の原子を加えたものです。リンの外側の電子は、5個です。4個は共有結合に使われて、1個余ります。余った電子は、わずかなエネルギーでリンから離れて、結晶の中を動き回ります。</p>
+<p>p型半導体は、14族の結晶に、ホウ素のような13族の原子を加えたものです。ホウ素の外側の電子は、3個です。共有結合をつくるには、1個足りません。この足りないところが、正孔です。となりの結合の電子が正孔に移ると、正孔は、電子がもといた場所へ動きます。</p>
+<p>電気を運ぶ粒子を、キャリアーといいます。n型のキャリアーは電子、p型のキャリアーは正孔です。nはネガティブ、pはポジティブの頭文字、と覚えると間違えません。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-07-n-type-p-type.webp" alt="左はケイ素の結晶の1個がリンに置き換わり、電子が1個余っている図。右は1個がホウ素に置き換わり、結合の電子が1個足りず正孔になっている図。" width="1600" height="1120" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-7</span>n型はリンの余った電子、p型はホウ素のまわりの正孔が電気を運ぶ。</figcaption></figure>
+<p>バンドの図でも確認します。n型では、伝導帯のすぐ下に、ドナーレベルという準位ができます。ここから電子が、伝導帯へ簡単に上がります。p型では、価電子帯のすぐ上に、アクセプターレベルができます。価電子帯の電子がここに上がって、あとに正孔が残ります。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-08-donor-acceptor.webp" alt="左のn型は、伝導帯のすぐ下のドナーレベルから電子が伝導帯に上がる。右のp型は、価電子帯の電子がすぐ上のアクセプターレベルに上がり、正孔が残る。" width="1600" height="840" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-8</span>ドナーレベルとアクセプターレベル。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>不純物半導体：n型と p型</li>
+<li>14族 ＋ 15族（P など）</li>
+<li>電子が1個余る</li>
+<li>14族 ＋ 13族（B など）</li>
+<li>電子が1個足りない → 正孔</li>
+<li>n型のキャリアー：電子（negative）</li>
+<li>p型のキャリアー：正孔（positive）</li>
+<li>ドナーレベル：伝導帯のすぐ下</li>
+<li>アクセプターレベル：価電子帯のすぐ上</li>
+</ul>
+</div></section><section id="s3-6" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">3.6</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">p-n接合と整流作用</h2><p>p型とn型をつなげたものを、pn接合といいます。つなげると、境目の近くで、n型の電子がp型のほうへ、p型の正孔がn型のほうへ広がります。電子と正孔が出会うと、結び付いて、どちらも消えます。</p>
+<p>すると、境目のn型側には、電子を失ったプラスのイオンが残ります。p型側には、電子を受け取ったマイナスのイオンが残ります。この電荷が障壁になって、それ以上の拡散を止めます。</p>
+<p>ここに、電源をつなぎます。p型にプラス、n型にマイナスをつなぐのが、順方向です。障壁が低くなって、電子と正孔が、境目に向かって次々と流れ込みます。だから、電流が流れます。</p>
+<p>逆に、p型にマイナス、n型にプラスをつなぐのが、逆方向です。電子と正孔は、境目から遠ざかります。障壁は高くなり、電流はほとんど流れません。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-09-pn-junction.webp" alt="p型とn型をつないだ図を3つ並べたもの。境目のp側に陰イオン、n側に陽イオンが残り障壁になる。順方向では障壁が低くなって電流が流れ、逆方向では障壁が高くなってほとんど流れない。" width="1600" height="2000" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-9</span>pn接合。上から、電圧をかけないとき・順方向・逆方向。青い線は伝導帯、紫の線は価電子帯。</figcaption></figure>
+<p>電圧と電流の関係を、グラフにします。順方向では、電流が急に大きくなります。逆方向では、ほんのわずかしか流れません。電流を一方向にだけ流すこのはたらきを、整流作用といいます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-10-rectification.webp" alt="横軸が電圧、縦軸が電流のグラフ。順方向では電流が急に大きくなり、逆方向ではほんのわずかしか流れない。" width="1600" height="800" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-10</span>pn接合の電圧と電流の関係（整流作用）。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>電子は p へ、正孔は n へ拡散</li>
+<li>n側に＋、p側に−が残る</li>
+<li>障壁：拡散を止める壁</li>
+<li>順方向：p に＋、n に−</li>
+<li>障壁が低くなり、電流が流れる</li>
+<li>逆方向：p に−、n に＋</li>
+<li>障壁が高くなり、流れない</li>
+<li>整流作用：電流を一方向にだけ流す</li>
+</ul>
+</div></section><section id="s3-7" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">3.7</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">トランジスターとLED</h2><p>半導体を3つつなげた、npn接合やpnp接合は、トランジスターに使われます。真ん中の層に流す小さな電流で、大きな電流を調節できます。</p>
+<p>pn接合は、光を出すこともできます。順方向に電流を流すと、伝導帯の電子が、価電子帯の正孔に落ちて結び付きます。このとき、余ったエネルギーが光になります。これが、発光ダイオード、LEDです。レーザーダイオードも、この性質を利用しています。LEDは、信号機や大型ディスプレイに使われています。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/3-11-led.webp" alt="伝導帯の電子が価電子帯の正孔に落ち、余ったエネルギーが光になって出ていく図。" width="1600" height="720" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図3-11</span>発光ダイオード。伝導帯の電子が価電子帯の正孔に落ちるときに、光が出る。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>トランジスター：n-p-n、p-n-p</li>
+<li>LED：電子が正孔に落ちて光る</li>
+<li>用途：信号機、大型ディスプレイ</li>
+</ul>
+</div></section><section id="s3-8" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">3.8</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">まとめ</h2><p>今回のまとめです。ダイヤモンド型は、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> 混成軌道による共有結合の結晶です。結合に方向性があるので、すき間の多い構造になります。</p>
+<p>バンドギャップの大きさで、導体、半導体、絶縁体に分かれます。温度を上げると、半導体は電気を通しやすくなり、金属は通しにくくなります。</p>
+<p>n型は15族を加えて電子が、p型は13族を加えて正孔が、電気を運びます。pn接合は、pにプラス、nにマイナスのときだけ、電流を流します。次回は第4章、分子結晶を学びます。おつかれさまでした。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">3</span></span></span></span></span></span></span></span></span></span></span></span>・方向性・すき間が多い</li>
+<li>半導体：温度↑で伝導性↑</li>
+<li>金属：温度↑で伝導性↓</li>
+<li>n型：15族、電子</li>
+<li>p型：13族、正孔</li>
+<li>p に＋、n に−で流れる</li>
+</ul>
+</div></section></div><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch2.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #93E6DD">前の章　第2章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">金属</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">無機化学 の目次に戻る</span></a><a class="tile" href="ch4.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: right"><span style="display: block; font-size: 13px; color: #93E6DD">次の章　第4章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">分子結晶</span></a></nav></div></div>
 </main>
 <footer style="border-top: 1px solid #1A1D22"><div style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; font-size: 14px; color: #A9B3BE"><span style="display: flex; align-items: center; gap: 8px; color: #E8ECF0; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.04em"><svg width="20" height="20" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</span><span style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="../index.html#about-b" style="color: #A9B3BE">NABLAについて</a><a href="../index.html#operator-b" style="color: #A9B3BE">運営者情報</a><a href="../index.html#contact-b" style="color: #A9B3BE">お問い合わせ</a><a href="../updates/" style="color: #A9B3BE">更新履歴</a><a href="../index.html#privacy-b" style="color: #A9B3BE">プライバシーポリシー</a></span><span>学生が自主的に運営する非公式の学習サイト</span></div></footer>
 </div>
+<script src="../assets/js/nabla-sims.js" defer></script>
+<script>(function(){function fit(){document.querySelectorAll(".math-display").forEach(function(d){var k=d.querySelector(".katex-display");if(!k)return;k.style.fontSize="";var w=d.clientWidth,s=k.scrollWidth;if(s>w+1){var r=Math.max(.78,w/s);k.style.fontSize=(r*100).toFixed(1)+"%"}})}window.addEventListener("load",fit);window.addEventListener("resize",fit)})()</script>
 </body>
 </html>

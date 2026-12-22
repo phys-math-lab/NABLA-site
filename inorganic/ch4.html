@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>無機化学 第4章 分子結晶｜NABLA</title>
-<meta name="description" content="無機化学 第4章「分子結晶」。慶應義塾大学理工学部1・2年向けに、図解で定理・公式の意味と計算過程を解説します。">
+<meta name="description" content="慶應理工 無機化学（化学B前半） 第4章 分子結晶。分子の極性と双極子モーメント、ファンデルワールス力、水素結合、分子結晶の性質、グラファイトを、図と動画で解説します。">
 <link rel="canonical" href="https://phys-math-lab.github.io/NABLA-site/inorganic/ch4.html">
 <meta property="og:title" content="無機化学 第4章 分子結晶｜NABLA">
 <meta property="og:description" content="無機化学 第4章「分子結晶」。慶應義塾大学理工学部1・2年向けに、図解で定理・公式の意味と計算過程を解説します。">
@@ -34,14 +34,383 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 .skip{position:absolute;left:16px;top:-80px;z-index:20;padding:10px 16px;background:#F2F5F8;color:#000000;font-weight:700;text-decoration:none}.skip:focus{top:12px}
 .tile:hover{background:#0F1A24!important}
 </style>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<style>
+.prose{font-size:17px;line-height:1.95;color:#C9D2DC}
+.prose p{margin:14px 0}
+.prose h3{font-weight:700;font-size:20px;line-height:1.5;color:#FFFFFF;margin:44px 0 6px}
+.prose strong{color:#FFFFFF}
+.prose ul,.prose ol{padding-left:1.4em;margin:12px 0}
+.prose li{margin:6px 0}
+.prose blockquote{margin:22px 0;padding:16px 22px;background:#091017;color:#D7DEE6}
+.prose blockquote p{margin:6px 0}
+.prose table{border-collapse:collapse;margin:22px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.prose th,.prose td{padding:10px 16px;border-bottom:1px solid #1E2A33;text-align:left;vertical-align:top}
+.prose th{color:#9AA6B2;font-weight:700}
+.prose details{margin:18px 0;padding:0 22px;background:#070C11}
+.prose summary{cursor:pointer;padding:14px 0;min-height:24px;color:#5CC0F2;font-weight:700}
+.prose summary:hover{text-decoration:underline;text-underline-offset:5px}
+.prose details[open]{padding-bottom:14px}
+.math-display{overflow-x:auto;overflow-y:hidden;margin:16px 0;padding:6px 0}
+.prose .katex-display{margin:0}.prose .katex{font-size:1.12em}
+.katex{font-size:1.07em;color:#F2F5F8}
+.goal blockquote{margin-top:28px}
+</style>
+<style>
+.fig{margin:26px auto 30px;padding:18px 18px 14px;background:#05080B}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:#B4BDC7}
+.fig-num{font-weight:700;color:#FFFFFF;margin-right:10px}
+.fig-img{background:#000000;padding:12px 12px 14px}
+.fig-img figcaption{padding:0 4px}
+.point{margin:26px 0 10px;padding:20px 24px 8px;background:#0B131B}
+.point-title{margin:0 0 6px !important;font-weight:700;font-size:17px;letter-spacing:.08em;color:#93E6DD}
+.point ul{margin:0 0 10px;padding-left:1.2em}
+.point li{margin:6px 0;font-size:18px;line-height:1.8;color:#E8ECF0}
+.lecture{margin:18px 0 22px;padding:18px 20px;background:#091017}
+.lecture p{margin:0}
+.lecture-tag{font-size:13px;font-weight:700;color:#93E6DD}
+.lecture-title{margin-top:2px !important;font-family:'Shippori Mincho',serif;font-weight:700;font-size:20px;color:#FFFFFF}
+.lecture-meta{margin-top:4px !important;font-size:14px;color:#A9B3BE}
+.lecture-toc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.lecture-toc li{display:flex;gap:14px;font-size:15px}
+.lecture-toc .ts{flex:none;min-width:44px;color:#8A95A2;font-variant-numeric:tabular-nums}
+button.ts{font:inherit;font-size:15px;background:none;border:0;padding:0;color:#5CC0F2;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+button.ts:hover{color:#9AD7F6}
+.lecture-toc a{color:#C3CBD4;text-decoration:none}.lecture-toc a:hover{color:#FFFFFF;text-decoration:underline}
+</style>
+<style>
+.sim{margin:22px 0 30px;padding:18px 18px 16px;background:#05080B}
+.sim figcaption{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.sim-title{font-weight:700;font-size:17px;color:#FFFFFF}
+.sim-cap{font-size:14px;line-height:1.7;color:#A9B3BE;margin:0}
+.sim-stage canvas{display:block;width:100%}
+.sim-stage canvas:focus-visible{outline:2px solid #3FB0DC;outline-offset:2px}
+.sim-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin-top:14px;font-size:14px;color:#C3CBD4}
+.sim-field{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:1 1 200px}
+.sim-field label{display:flex;justify-content:space-between;gap:12px}
+.sim-field output{color:#FFFFFF;font-variant-numeric:tabular-nums}
+.sim-field input[type=range]{width:100%;accent-color:#3FB0DC;min-height:24px}
+.sim-choice{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.sim-choice-label{width:100%}
+.sim-choice button,.sim-btn{font:inherit;font-size:14px;color:#C3CBD4;background:#161A1F;border:0;padding:8px 14px;min-height:36px;cursor:pointer}
+.sim-choice button[aria-pressed=true]{background:#3FB0DC;color:#05080B;font-weight:700}
+.sim-btn:hover,.sim-choice button:hover{color:#FFFFFF}
+.sim-choice button[aria-pressed=true]:hover{color:#05080B}
+.sim-check{flex-direction:row;align-items:center;gap:8px;min-width:0;flex:0 1 auto}
+.sim-check input{accent-color:#3FB0DC;width:18px;height:18px;margin:0}
+.sim-play{background:#E8ECF0;color:#05080B;font-weight:700}
+.sim-play:hover{color:#05080B;background:#FFFFFF}
+.sim-hint{width:100%;margin:0;font-size:13px;color:#8A95A2}
+.yt button:focus-visible{outline:2px solid #3FB0DC;outline-offset:-4px}
+.yt button:hover .yt-play{background:#FFFFFF}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 </head>
 <body>
 <div style="width: 100%; box-sizing: border-box; background: #000000; color: #E8ECF0; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif; font-size: 16px; line-height: 1.75">
 <a class="skip" href="#main">本文へスキップ</a><header style="position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.78); backdrop-filter: blur(14px)"><nav aria-label="サイト" style="max-width: 1160px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px"><a class="navlink" href="../index.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.04em"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</a><div style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px; font-weight: 500"><a class="navlink" href="../index.html#courses-b" style="padding: 8px 0">科目一覧</a><a class="navlink" href="../index.html#about-b" style="padding: 8px 0">NABLAについて</a></div></nav></header>
 <main id="main">
-<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#chem-b" style="color: #A9B3BE">化学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">無機化学</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第4章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #93E6DD">無機化学　第4章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">分子結晶</h1><p class="status-note" style="margin: 14px 0 0; font-size: 14px; color: #8D99A6">本文は準備中です。先に、この章で扱う内容を公開しています。</p><section style="margin: 40px 0 56px; max-width: 820px"><h2 style="margin: 0 0 10px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #1A1D22"><li id="s4-1" style="display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid #1A1D22"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 18px; color: #E8ECF0">分子の極性</span></li><li id="s4-2" style="display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid #1A1D22"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 18px; color: #E8ECF0">分子間力</span></li><li id="s4-3" style="display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid #1A1D22"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.3</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 18px; color: #E8ECF0">分子結晶の性質</span></li></ol></section><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch3.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #93E6DD">前の章　第3章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">共有結合性結晶</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">無機化学 の目次に戻る</span></a><a class="tile" href="ch5.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: right"><span style="display: block; font-size: 13px; color: #93E6DD">次の章　第5章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">配位結合を含む化合物</span></a></nav></div></div>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box"><nav aria-label="現在地" style="font-size: 14px; color: #A9B3BE; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="../index.html" style="color: #A9B3BE">NABLA</a><span aria-hidden="true">/</span><a href="../index.html#chem-b" style="color: #A9B3BE">化学</a><span aria-hidden="true">/</span><a href="index.html" style="color: #A9B3BE">無機化学</a><span aria-hidden="true">/</span><span style="color: #E8ECF0" aria-current="page">第4章</span></nav><p style="margin: 22px 0 0; font-size: 15px; font-weight: 700; color: #93E6DD">無機化学　第4章</p><h1 style="margin: 6px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 48px; line-height: 1.25; letter-spacing: 0.04em">分子結晶</h1><div style="display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 30px; align-items: flex-start"><div style="flex: 1.7 1 520px; min-width: 0"><div class="yt" data-id="OTmPIhFP09M" data-title="第4章 分子結晶（連続講義 #4）" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #000000"><button type="button" aria-label="動画を再生：第4章 分子結晶（連続講義 #4）" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: transparent; border: 0; padding: 0; cursor: pointer"><img src="../assets/img/thumbs/OTmPIhFP09M.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" class="yt-play" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(232,236,240,0.92); display: flex; align-items: center; justify-content: center"><svg width="27" height="27" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#000000"></path></svg></span></button></div><p style="margin: 8px 0 0; font-size: 14px; color: #C3CBD4">第4章 分子結晶（連続講義 #4）</p><p style="margin: 10px 0 0; font-size: 13px; color: #8A95A2">再生ボタンを押すと YouTube の動画を読み込みます。</p></div><nav class="toc" aria-label="この章の目次" style="flex: 1 1 280px; min-width: 0"><h2 style="margin: 0 0 6px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em">この章の内容</h2><ol style="margin: 0; padding: 0; list-style: none"><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s4-1" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.1</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">分子結晶とは</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s4-2" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.2</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">分子の極性</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s4-3" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.3</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">ファンデルワールス力</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s4-4" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.4</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">水素結合</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s4-5" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.5</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">分子結晶の性質</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s4-6" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.6</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">3種類の結晶の比較</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s4-7" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.7</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">グラファイト</span></a></li><li style="padding: 12px 0; border-top: 1px solid #1A1D22"><a href="#s4-8" style="display: flex; gap: 14px; align-items: baseline"><span style="flex: none; min-width: 38px; color: #8A95A2; font-family: 'STIX Two Text', serif; font-style: italic">4.8</span><span style="font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: 17px; color: #E8ECF0">まとめ</span></a></li></ol></nav></div><div class="prose goal" style="margin-top: 40px; max-width: 820px"><div class="lecture">
+<p class="lecture-tag">連続講義 #4</p>
+<p class="lecture-title">分子結晶</p>
+<p class="lecture-meta">範囲：2026年度テキスト p.13〜15　／　動画：約10分53秒</p>
+<ol class="lecture-toc">
+<li><button type="button" class="ts yt-jump" data-id="OTmPIhFP09M" data-t="0" aria-label="動画を 0:00 から再生">0:00</button><a href="#s4-1">分子結晶とは</a></li>
+<li><button type="button" class="ts yt-jump" data-id="OTmPIhFP09M" data-t="66" aria-label="動画を 1:06 から再生">1:06</button><a href="#s4-2">分子の極性</a></li>
+<li><button type="button" class="ts yt-jump" data-id="OTmPIhFP09M" data-t="205" aria-label="動画を 3:25 から再生">3:25</button><a href="#s4-3">ファンデルワールス力</a></li>
+<li><button type="button" class="ts yt-jump" data-id="OTmPIhFP09M" data-t="285" aria-label="動画を 4:45 から再生">4:45</button><a href="#s4-4">水素結合</a></li>
+<li><button type="button" class="ts yt-jump" data-id="OTmPIhFP09M" data-t="366" aria-label="動画を 6:06 から再生">6:06</button><a href="#s4-5">分子結晶の性質</a></li>
+<li><button type="button" class="ts yt-jump" data-id="OTmPIhFP09M" data-t="459" aria-label="動画を 7:39 から再生">7:39</button><a href="#s4-6">3種類の結晶の比較</a></li>
+<li><button type="button" class="ts yt-jump" data-id="OTmPIhFP09M" data-t="503" aria-label="動画を 8:23 から再生">8:23</button><a href="#s4-7">グラファイト</a></li>
+<li><button type="button" class="ts yt-jump" data-id="OTmPIhFP09M" data-t="610" aria-label="動画を 10:10 から再生">10:10</button><a href="#s4-8">まとめ</a></li>
+</ol>
+</div></div><div class="prose" style="margin-top: 24px; max-width: 820px"><section id="s4-1" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.1</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">分子結晶とは</h2><p>化学Bの連続講義、第4章は分子結晶です。テキストは13ページから15ページです。</p>
+<p>分子結晶は、分子が弱い力で集まって、規則正しく並んだ結晶です。例えば、ヨウ素の結晶です。2個のヨウ素原子が結合して分子になり、その分子が並んでいます。</p>
+<p>大事なのは、強さの違う結合が、2種類あることです。分子の中は、強い共有結合です。分子と分子の間は、ファンデルワールス力や水素結合などの、弱い結合です。このような結晶を、不均一結合性といいます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-01-iodine.webp" alt="ヨウ素分子が並んだ図。分子の中の2個の原子は太い線、分子どうしは点線で結ばれている。SMILES：II" width="1600" height="900" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-1</span>ヨウ素 I₂ の結晶。分子の中は強い共有結合、分子の間は弱い結合。</figcaption></figure>
+<p>一方、アルゴンのような希ガスは、原子1個が、そのまま分子としてふるまいます。結晶の中の結合は、弱いファンデルワールス力の1種類だけです。これを、均一結合性といいます。</p>
+<p>ほかにも、酸素、窒素、ベンゼン、ナフタレンなどが、分子結晶をつくります。分子はできるだけ近づこうとするので、最密充填に近い構造になることが多いです。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>分子結晶：分子が弱い力で並んだ結晶</li>
+<li>分子の中：共有結合（強い）</li>
+<li>分子の間：弱い結合</li>
+<li>2種類が混ざる：不均一結合性</li>
+<li>希ガスの結晶：弱い力の1種類だけ</li>
+<li>均一結合性</li>
+<li>例：O₂, N₂, I₂, ベンゼン, ナフタレン</li>
+<li>最密充填に近い構造が多い</li>
+</ul>
+</div></section><section id="s4-2" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.2</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">分子の極性</h2><p>では、分子の間の力は、どこから生まれるのでしょうか。手がかりは、電荷の偏りです。塩化水素では、塩素のほうが電気陰性度が大きいので、電子が塩素のほうに引き寄せられます。すると、塩素は少しマイナス、水素は少しプラスになります。</p>
+<p>このように、プラスとマイナスの電荷が離れて組になったものを、電気双極子といいます。マイナスからプラスに向かう矢印で表します。その大きさ <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span> は、電荷 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> と、距離 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> をかけたものです。これを、電気双極子モーメントといいます。</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>q</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\mu=qL</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mord mathnormal">L</span></span></span></span></span></div>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-02-dipole.webp" alt="左は塩化水素。電子が塩素に寄り、塩素が少しマイナス、水素が少しプラスになっている（SMILES：Cl）。右は距離Lだけ離れた −q と +q の組と、−から＋へ向かう矢印μ。" width="1600" height="840" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-2</span>塩化水素 HCl の電荷の偏りと、電気双極子。矢印は − から ＋ へ向ける。</figcaption></figure>
+<p>単位には、デバイを使います。1デバイは、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.336</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>30</mn></mrow></msup><mtext> </mtext><mrow><mi mathvariant="normal">C</mi><mtext> </mtext><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">3.336\times 10^{-30}\ \mathrm{C\,m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.336</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">30</span></span></span></span></span></span></span></span></span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">C</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">m</span></span></span></span></span> です。目安を1つ計算します。電子1個分の電荷が、プラスとマイナスで100ピコメートル離れていると、4.8デバイになります。塩化水素は、1.08デバイです。</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>μ</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mo stretchy="false">(</mo><mn>1.602</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1.00</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1.602</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>29</mn></mrow></msup><mtext> </mtext><mrow><mi mathvariant="normal">C</mi><mtext> </mtext><mi mathvariant="normal">m</mi></mrow></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>1.602</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>29</mn></mrow></msup></mrow><mrow><mn>3.336</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>30</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4.80</mn><mtext> </mtext><mi mathvariant="normal">D</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mu&amp;=(1.602\times 10^{-19})\times(1.00\times 10^{-10})\\[8pt]
+&amp;=1.602\times 10^{-29}\ \mathrm{C\,m}\\[8pt]
+&amp;=\frac{1.602\times 10^{-29}}{3.336\times 10^{-30}}=4.80\ \mathrm{D}
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:6.9087em;vertical-align:-3.2043em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.7043em;"><span style="top:-6.3313em;"><span class="pstrut" style="height:3.4911em;"></span><span class="mord"><span class="mord mathnormal">μ</span></span></span><span style="top:-4.0072em;"><span class="pstrut" style="height:3.4911em;"></span><span class="mord"></span></span><span style="top:-1.0561em;"><span class="pstrut" style="height:3.4911em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.2043em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.7043em;"><span style="top:-6.3313em;"><span class="pstrut" style="height:3.4911em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mopen">(</span><span class="mord">1.602</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">19</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">1.00</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">10</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span><span style="top:-4.0072em;"><span class="pstrut" style="height:3.4911em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1.602</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">29</span></span></span></span></span></span></span></span></span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">C</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">m</span></span></span></span><span style="top:-1.0561em;"><span class="pstrut" style="height:3.4911em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3.336</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">30</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1.602</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">29</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">4.80</span><span class="mspace"> </span><span class="mord mathrm">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.2043em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p>原子が3個以上の分子では、結合ごとの双極子を、ベクトルとして足します。水では、2本の結合が、104.5度の角度をなしています。2つの双極子を足すと、打ち消し合わずに残ります。だから水は、1.85デバイの極性分子です。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-03-water.webp" alt="折れ線形の水分子（角度104.5度）と、2本の双極子を平行四辺形で足した図。合計は1.85デバイ。SMILES：O" width="1600" height="860" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-3</span>水 H₂O の双極子モーメント。2本の結合の双極子をベクトルで足すと、下向きに残る。</figcaption></figure>
+<p>計算式も確認します。双極子が <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\mu_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\mu_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> で、間の角度が <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span> のとき、合計の大きさは、下の式になります。2本が同じ大きさなら、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>μ</mi><mn>1</mn></msub><mi>cos</mi><mo>⁡</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>θ</mi><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">2\mu_1\cos\dfrac{\theta}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> です。水の値を入れると、OH結合1本の双極子は、約1.51デバイと分かります。</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>μ</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msqrt><mrow><msubsup><mi>μ</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>μ</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><msub><mi>μ</mi><mn>1</mn></msub><msub><mi>μ</mi><mn>2</mn></msub><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow></msqrt></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>μ</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>2</mn><msub><mi>μ</mi><mn>1</mn></msub><mi>cos</mi><mo>⁡</mo><mfrac><mi>θ</mi><mn>2</mn></mfrac><mspace width="1em"/><mo stretchy="false">(</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mu&amp;=\sqrt{\mu_1^2+\mu_2^2+2\mu_1\mu_2\cos\theta}\\[8pt]
+\mu&amp;=2\mu_1\cos\frac{\theta}{2}\quad(\mu_1=\mu_2)
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:4.8161em;vertical-align:-2.1581em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.6581em;"><span style="top:-4.7308em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord mathnormal">μ</span></span></span><span style="top:-1.8994em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord mathnormal">μ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.1581em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.6581em;"><span style="top:-4.7308em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2987em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4337em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4337em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span><span style="top:-3.2587em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewBox="0 0 400000 1944" preserveAspectRatio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5413em;"><span></span></span></span></span></span></span></span><span style="top:-1.8994em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.1581em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1.85</mn><mo>=</mo><mn>2</mn><msub><mi>μ</mi><mn>1</mn></msub><mi>cos</mi><mo>⁡</mo><msup><mn>52.25</mn><mo>∘</mo></msup><mtext> </mtext><mo>⇒</mo><mtext> </mtext><msub><mi>μ</mi><mn>1</mn></msub><mo>≈</mo><mn>1.51</mn><mtext> </mtext><mi mathvariant="normal">D</mi></mrow><annotation encoding="application/x-tex">1.85=2\mu_1\cos 52.25^\circ\ \Rightarrow\ \mu_1\approx 1.51\ \mathrm{D}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.85</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9186em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">52.2</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6776em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">1.51</span><span class="mspace"> </span><span class="mord mathrm">D</span></span></span></span></span></div>
+<p>次は、二酸化炭素です。直線形なので、2本の双極子が反対を向いて、ちょうど打ち消し合います。正三角形の三フッ化ホウ素や、正四面体のメタンも、合計はゼロです。結合に極性があっても、分子の形の対称性がよければ、無極性分子になります。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-04-nonpolar.webp" alt="直線形の二酸化炭素（SMILES：O=C=O）、正三角形の三フッ化ホウ素（FB(F)F）、正四面体のメタン（C）。緑の矢印は結合の双極子で、合計は0。" width="1600" height="1120" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-4</span>無極性分子。二酸化炭素 CO₂、三フッ化ホウ素 BF₃、メタン CH₄ では、双極子がちょうど打ち消し合う。</figcaption></figure>
+<p>間違えやすいのが、アンモニアと三フッ化窒素です。形は、どちらも三角錐です。ところが双極子モーメントは、1.47デバイと0.23デバイで、大きく違います。アンモニアでは、結合の双極子と、非共有電子対の双極子が、同じ向きです。三フッ化窒素では、逆向きなので、ほとんど打ち消し合います。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-05-nh3-nf3.webp" alt="どちらも三角錐形で、窒素の上に非共有電子対がある。アンモニア（SMILES：N）は結合と電子対の双極子が同じ向きで1.47デバイ、三フッ化窒素（FN(F)F）は逆向きで0.23デバイ。" width="1600" height="920" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-5</span>アンモニア NH₃ と三フッ化窒素 NF₃。結合の双極子（橙）の向きが逆になる。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>電気陰性度の差 → 電子が偏る</li>
+<li>電気双極子：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">+q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord">+</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">-q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> の組</li>
+<li>矢印の向き：− から ＋ へ</li>
+<li>単位：デバイ（D）</li>
+<li>目安：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">-e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal">e</span></span></span></span> が 1 Å 離れて 4.8 D</li>
+<li>結合の双極子をベクトルで足す</li>
+<li>極性分子：足しても <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span> が残る</li>
+<li>CO₂, BF₃, CH₄：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></li>
+<li>無極性分子：形の対称性で打ち消す</li>
+<li>NH₃：1.47 D（同じ向き）</li>
+<li>NF₃：0.23 D（逆向き）</li>
+</ul>
+</div></section><section id="s4-3" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.3</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">ファンデルワールス力</h2><p>ここからは、分子の間の力を見ます。まず、極性分子どうしの場合です。片方のプラス側と、もう片方のマイナス側が向き合うと、引き合います。これが、永久双極子どうしの相互作用です。</p>
+<p>次に、極性分子のとなりに、無極性分子がある場合です。極性分子のマイナス側が近づくと、無極性分子の電子が押されて、偏ります。こうしてできた双極子を、誘起双極子といいます。磁石を近づけると、クリップも磁石になって、引き付けられます。これとよく似ています。</p>
+<p>では、無極性分子だけなら、引き合わないのでしょうか。実は、引き合います。電子はいつも動いているので、ある瞬間を見ると、分布が偏っています。この瞬間的な双極子が、となりの分子に双極子を誘起して、引き合います。これを、分散力といいます。</p>
+<p>分散力は、すべての分子の間にはたらきます。電子の多い大きな分子ほど、電子が偏りやすいので、分散力は強くなります。希ガスの沸点が、下の周期ほど高いのは、このためです。</p>
+<p>永久双極子どうし、永久双極子と誘起双極子、そして分散力です。この3つを合わせて、ファンデルワールス力といいます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-06-van-der-waals.webp" alt="上から、永久双極子どうし、永久双極子と誘起双極子、分散力。プラスとマイナスが向き合って引き合っている。" width="1600" height="940" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-6</span>ファンデルワールス力をつくる3つの引力。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>永久双極子どうし：＋と−が引き合う</li>
+<li>誘起双極子：となりの電荷でできる双極子</li>
+<li>分散力：瞬間的な双極子による引力</li>
+<li>すべての分子にはたらく</li>
+<li>大きい分子ほど強い</li>
+<li>ファンデルワールス力：3つの引力の合計</li>
+</ul>
+</div></section><section id="s4-4" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.4</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">水素結合</h2><p>もう1つの大事な力が、水素結合です。フッ素、酸素、窒素のような、電気陰性度の大きい原子に水素が付くと、水素は大きくプラスに偏ります。この水素と、となりの分子の非共有電子対が引き合います。これが、水素結合です。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-07-hydrogen-bond.webp" alt="左の水分子のプラスに偏った水素と、右の水分子の酸素の非共有電子対が、点線で結ばれている図。SMILES：O" width="1600" height="760" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-7</span>水 H₂O の水素結合。</figcaption></figure>
+<p>強さを比べます。水の水素結合は、1モルあたり約24キロジュールです。OHの共有結合は約460キロジュールなので、20分の1くらいです。それでも、ふつうのファンデルワールス力よりは強い力です。酢酸は2個が向き合って、フッ化水素は6個が輪になって、つながることもあります。</p>
+<p>水素結合の効果は、沸点に表れます。横軸は周期、縦軸は沸点です。14族の水素化合物は、下の周期ほど沸点が高くなります。分散力が強くなるからです。ところが、水、フッ化水素、アンモニアだけは、この傾向から大きく外れて、高くなっています。水素結合があるからです。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-08-boiling-point.webp" alt="横軸が周期、縦軸が沸点の折れ線グラフ。14族の水素化合物と希ガスは下の周期ほど高い。第2周期のH2O、HF、NH3は傾向から外れて高い。" width="1600" height="1200" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-8</span>水素化合物と希ガスの沸点。水・フッ化水素・アンモニアだけが大きく外れて高い。</figcaption></figure>
+<p>氷の結晶も見てみます。水分子1個が、まわりの4個の水分子と水素結合しています。正四面体の方向に決まっているので、すき間の多い構造になります。だから氷は、水より密度が小さく、水に浮きます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-09-ice.webp" alt="中央の水分子の酸素から、正四面体の4方向に水素結合の点線が伸び、4個の水分子の酸素につながっている図。" width="1600" height="860" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-9</span>氷の結晶の中の水分子。まわりの4個と、正四面体の方向に水素結合する。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>水素が F, O, N に付いている</li>
+<li>相手：F, O, N の非共有電子対</li>
+<li>水素結合：共有結合の約20分の1</li>
+<li>ふつうの分子間力より強い</li>
+<li>下の周期ほど高い：分散力</li>
+<li>H₂O, HF, NH₃：水素結合で高い</li>
+<li>1個の水分子が、4個と水素結合</li>
+<li>すき間が多い → 氷は水に浮く</li>
+</ul>
+</div></section><section id="s4-5" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.5</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">分子結晶の性質</h2><p>分子結晶の性質は、分子の間の力が弱いことから説明できます。まず、融点と沸点が低くなります。昇華熱を比べると、アルゴンは7.74、ベンゼンは44.8です。これに対して、鉄は404.5、ダイヤモンドは716.3です。分子結晶は、ずっと小さいことが分かります。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>物質</th>
+<th>昇華熱（kJ/mol）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分子</td>
+<td>アルゴン</td>
+<td>7.74</td>
+</tr>
+<tr>
+<td>分子</td>
+<td>ベンゼン</td>
+<td>44.8</td>
+</tr>
+<tr>
+<td>分子</td>
+<td>ナフタレン</td>
+<td>66.5</td>
+</tr>
+<tr>
+<td>金属</td>
+<td>ナトリウム</td>
+<td>108.7</td>
+</tr>
+<tr>
+<td>金属</td>
+<td>鉄</td>
+<td>404.5</td>
+</tr>
+<tr>
+<td>共有結合</td>
+<td>ケイ素</td>
+<td>368.4</td>
+</tr>
+<tr>
+<td>共有結合</td>
+<td>ダイヤモンド</td>
+<td>716.3</td>
+</tr>
+</tbody></table>
+<p>分子量がほぼ同じ物質で比べると、無極性分子、極性分子、水素結合をする分子の順に、融点や沸点が高くなります。例えば沸点は、プロパンがマイナス42度、ジメチルエーテルがマイナス25度、エタノールが78度です。ただし、共有結合性結晶やイオン結晶よりは、ずっと低い値です。</p>
+<table>
+<thead>
+<tr>
+<th>分子の種類</th>
+<th>物質</th>
+<th>分子量</th>
+<th>沸点（℃）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>無極性分子</td>
+<td>プロパン</td>
+<td>44</td>
+<td>−42</td>
+</tr>
+<tr>
+<td>極性分子</td>
+<td>ジメチルエーテル</td>
+<td>46</td>
+<td>−25</td>
+</tr>
+<tr>
+<td>水素結合する分子</td>
+<td>エタノール</td>
+<td>46</td>
+<td>78</td>
+</tr>
+</tbody></table>
+<p>分子の間の力が弱いので、蒸気圧が高く、固体から直接、気体になりやすいです。これが、昇華です。ヨウ素、ナフタレン、ドライアイスが代表です。</p>
+<p>電気は、ほとんど通しません。自由に動ける電子が、ないからです。熱も伝えにくいです。そして、柔らかい結晶です。力を加えると、分子の並びが簡単にずれるからです。</p>
+<p>溶けやすさは、似たものどうしがよく溶ける、と覚えます。無極性分子は無極性溶媒に、極性分子は極性溶媒に、よく溶けます。ヨウ素は、ヘキサンにはよく溶けますが、水にはほとんど溶けません。水素結合をする分子は、水のように水素結合をする溶媒に、よく溶けます。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>融点・沸点・昇華熱：小さい</li>
+<li>無極性 ＜ 極性 ＜ 水素結合</li>
+<li>昇華：固体 → 気体</li>
+<li>例：I₂, ナフタレン, CO₂</li>
+<li>電気・熱：伝えにくい</li>
+<li>硬さ：柔らかい</li>
+<li>無極性分子 → 無極性溶媒</li>
+<li>極性分子 → 極性溶媒</li>
+<li>水素結合する分子 → 水素結合する溶媒</li>
+</ul>
+</div></section><section id="s4-6" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.6</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">3種類の結晶の比較</h2><p>ここまでに学んだ、3種類の結晶を比べます。結合エネルギーは、イオン結晶と共有結合性結晶が大きく、分子結晶は小さいです。配位数は、方向性のある共有結合性結晶が、いちばん少なくなります。融点と沸点は、共有結合性結晶が非常に高く、分子結晶は低いです。</p>
+<p>電気は、どれも通しにくいです。熱は、共有結合性結晶だけが、よく伝えます。硬さは、共有結合性結晶が非常に硬く、分子結晶は柔らかいです。溶けやすさは、イオン結晶が極性溶媒に溶け、共有結合性結晶は溶けません。分子結晶は、分子によってさまざまです。</p>
+<table>
+<thead>
+<tr>
+<th>性質</th>
+<th>イオン結晶</th>
+<th>共有結合性結晶</th>
+<th>分子結晶</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>結合エネルギー</td>
+<td>大</td>
+<td>大</td>
+<td>小</td>
+</tr>
+<tr>
+<td>配位数</td>
+<td>多〜中</td>
+<td>少</td>
+<td>中</td>
+</tr>
+<tr>
+<td>融点・沸点</td>
+<td>中〜高</td>
+<td>非常に高</td>
+<td>低</td>
+</tr>
+<tr>
+<td>電気伝導性</td>
+<td>小</td>
+<td>非常に小</td>
+<td>小</td>
+</tr>
+<tr>
+<td>熱伝導性</td>
+<td>小</td>
+<td>大</td>
+<td>小</td>
+</tr>
+<tr>
+<td>硬さ</td>
+<td>小〜大（劈開性）</td>
+<td>非常に大</td>
+<td>小</td>
+</tr>
+<tr>
+<td>溶解性</td>
+<td>可溶（極性溶媒）</td>
+<td>不溶</td>
+<td>多様</td>
+</tr>
+</tbody></table></section><section id="s4-7" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.7</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">グラファイト</h2><p>最後に、共有結合と分子間力の、両方をもつ結晶を見ます。グラファイト、つまり黒鉛です。鉛筆の芯にも使われています。炭素が六角形に並んだ層が、何枚も積み重なっています。</p>
+<p>炭素の軌道から考えます。2sと、2つの2pが混ざって、3つの<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span></span></span></span></span></span></span></span></span></span> 混成軌道になります。これが平面の3方向に伸びて、となりの炭素と共有結合します。残りの2pには、電子が1個入っています。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-10-sp2.webp" alt="炭素原子の電子配置と、グラファイトでできる3つのsp2混成軌道と残りの2p軌道。下に、平面の3方向に結合した炭素の図。" width="1600" height="880" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-10</span>グラファイトの炭素。3つの <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span></span></span></span></span></span></span></span></span></span> 混成軌道で平面の3方向に結合し、2p に電子が1個残る。</figcaption></figure>
+<p>この2p軌道は、層に垂直な方向を向いています。となりどうしで重なって、π結合をつくります。π電子は、1か所にとどまらず、層全体に広がって動けます。これを、電子の非局在化といいます。だからグラファイトは、電気を通します。</p>
+<p>層と層の間は、弱い分子間力だけです。だから、トランプの束のように、層がすべります。モース硬度は1から2で、とても柔らかく、層に沿って割れやすい、劈開性があります。摩擦も小さいので、モーターのブラシや、パンタグラフに使われます。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-11-graphite.webp" alt="六角形の網の層が3枚重なった図。層の中の結合は1.42 Å、層の間隔は3.35 Åで、層の間は点線で示されている。" width="1600" height="940" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-11</span>グラファイトの層。層の中は強い共有結合、層の間は弱い分子間力。</figcaption></figure>
+<p>ダイヤモンドと比べます。同じ炭素でも、ダイヤモンドは<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> 混成軌道で、とても硬く、電気を通しません。グラファイトは<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span></span></span></span></span></span></span></span></span></span> 混成軌道で、柔らかく、電気を通します。ただし、層の中の共有結合は強いので、昇華する温度は3367度と、とても高いです。</p>
+<p>炭素の仲間は、ほかにもあります。六角形に五角形が混ざると、丸く閉じたかごになります。サッカーボールの形をしたC₆₀などの、フラーレンです。六角形の層を筒の形に丸めたものは、カーボンナノチューブです。</p>
+<figure class="fig fig-img" style="max-width: 640px"><img src="../assets/img/inorg/4-12-fullerene-nanotube.webp" alt="左は五角形と六角形でできたサッカーボール形のC60。右は六角形の網を筒の形に丸めたカーボンナノチューブ。" width="1600" height="860" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><figcaption><span class="fig-num">図4-12</span>フラーレン C₆₀ と、カーボンナノチューブ（炭素骨格だけを描いている）。</figcaption></figure>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>グラファイト：六角形の層が重なる</li>
+<li>2s ＋ 2p×2 → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span></span></span></span></span></span></span></span></span></span>×3</li>
+<li>平面の3方向に結合</li>
+<li>余った 2p に電子1個</li>
+<li>2p が重なって π 結合</li>
+<li>非局在化：π 電子が層全体に広がる</li>
+<li>電気を通す</li>
+<li>層の間：弱い分子間力 → すべる</li>
+<li>柔らかい・劈開性</li>
+<li>用途：ブラシ、パンタグラフ</li>
+<li>ダイヤモンド：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">3</span></span></span></span></span></span></span></span></span></span></span></span>、硬い、絶縁体</li>
+<li>グラファイト：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">s</mi><msup><mi mathvariant="normal">p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{sp^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="mord"><span class="mord mathrm">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span></span></span></span></span></span></span></span></span></span>、柔らかい、導体</li>
+<li>フラーレン：かごの形（C₆₀ など）</li>
+<li>カーボンナノチューブ：筒の形</li>
+</ul>
+</div></section><section id="s4-8" style="padding: 44px 0 20px; border-top: 1px solid #1A1D22"><p style="margin: 0; font-family: 'STIX Two Text', serif; font-style: italic; font-size: 16px; color: #93E6DD">4.8</p><h2 style="margin: 4px 0 0; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: 0.04em; color: #FFFFFF">まとめ</h2><p>今回のまとめです。分子結晶は、分子の中が強い共有結合、分子の間が弱い結合です。だから、融点が低く、昇華しやすく、柔らかい結晶になります。</p>
+<p>分子の極性は、結合の双極子をベクトルで足して判断します。無極性分子の間にも、分散力がはたらきます。水素結合があると、沸点が大きく上がります。</p>
+<p>グラファイトは、層の中が共有結合、層の間が分子間力です。π電子が動けるので、電気を通します。次回は第5章、配位結合を含む化合物を学びます。おつかれさまでした。</p>
+<div class="point">
+<p class="point-title">ポイント</p>
+<ul>
+<li>分子の中は強く、間は弱い</li>
+<li>低い融点・昇華・柔らかい</li>
+<li>極性：双極子のベクトルの和</li>
+<li>分散力：すべての分子にはたらく</li>
+<li>水素結合：沸点が大きく上がる</li>
+<li>グラファイト：π 電子が動く</li>
+</ul>
+</div></section></div><div style="margin: 32px 0 72px"><nav aria-label="章の移動" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px"><a class="tile" href="ch3.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: left"><span style="display: block; font-size: 13px; color: #93E6DD">前の章　第3章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">共有結合性結晶</span></a><a class="tile" href="index.html#toc" style="display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: center"><span style="display: block; font-size: 13px; color: #A9B3BE">目次</span><span style="display: block; margin-top: 4px; font-weight: 700; font-size: 17px">無機化学 の目次に戻る</span></a><a class="tile" href="ch5.html" style="display: block; padding: 20px 22px; background: #091017; color: #E8ECF0; text-decoration: none; text-align: right"><span style="display: block; font-size: 13px; color: #93E6DD">次の章　第5章</span><span style="display: block; margin-top: 4px; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 700; font-size: 19px">配位結合を含む化合物</span></a></nav></div></div>
 </main>
 <footer style="border-top: 1px solid #1A1D22"><div style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; font-size: 14px; color: #A9B3BE"><span style="display: flex; align-items: center; gap: 8px; color: #E8ECF0; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.04em"><svg width="20" height="20" viewBox="0 0 120 120" aria-hidden="true"><path d="M101 15L19 15L42.1 32.09L40.73 29.04L79.27 29.04L77.9 32.09Z" fill="#EEF3FA"></path><path d="M60 106L101 15L77.9 32.09L60 71.81Z" fill="#3B79C4"></path><path d="M19 15L60 106L60 71.81L42.1 32.09Z" fill="#22D3EE"></path></svg>NABLA</span><span style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="../index.html#about-b" style="color: #A9B3BE">NABLAについて</a><a href="../index.html#operator-b" style="color: #A9B3BE">運営者情報</a><a href="../index.html#contact-b" style="color: #A9B3BE">お問い合わせ</a><a href="../updates/" style="color: #A9B3BE">更新履歴</a><a href="../index.html#privacy-b" style="color: #A9B3BE">プライバシーポリシー</a></span><span>学生が自主的に運営する非公式の学習サイト</span></div></footer>
 </div>
+<script src="../assets/js/nabla-sims.js" defer></script>
+<script>(function(){function fit(){document.querySelectorAll(".math-display").forEach(function(d){var k=d.querySelector(".katex-display");if(!k)return;k.style.fontSize="";var w=d.clientWidth,s=k.scrollWidth;if(s>w+1){var r=Math.max(.78,w/s);k.style.fontSize=(r*100).toFixed(1)+"%"}})}window.addEventListener("load",fit);window.addEventListener("resize",fit)})()</script>
 </body>
 </html>
