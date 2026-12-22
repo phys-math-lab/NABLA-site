@@ -47,7 +47,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 .card:hover .go{transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){.pulse,.spin,.breathe{animation:none!important}.pulse{opacity:.7}.go{transition:none}.card:hover .go{transform:none}}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.js-card:has(.soon)>svg{opacity:.45}
+
+.js-card:has(.soon)>svg{opacity:.45}.js-card>div>div:first-child{align-self:flex-start}
 </style>
 </head>
 <body>
