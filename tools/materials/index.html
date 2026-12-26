@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>教材リンクの編集｜NABLA</title>
+<link rel="icon" href="../../assets/img/nabla-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/materials.css">
+<link rel="stylesheet" href="editor.css">
+<script type="module" src="editor.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="../../" class="brand"><img src="../../assets/img/nabla-icon.svg" width="34" height="34" alt="">NABLA</a>
+  <span>教材リンクの編集</span>
+  <a class="readme" href="https://github.com/phys-math-lab/NABLA-site#教材リンクの管理" target="_blank" rel="noopener">使い方 ↗</a>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>教材を登録する</h1>
+    <p>科目ごとに、講義の復習に役立つ参考書や問題集を紹介できます。<br>編集内容はこのタブにだけ残ります。サイトに反映するには、最後にGitHubで保存してください。</p>
+  </section>
+  <div class="workspace">
+    <form id="entry" autocomplete="off">
+      <fieldset id="fields" disabled>
+        <legend id="mode">新しい教材</legend>
+        <label>掲載する科目<select name="course" required></select></label>
+        <label>教材名 <span>必須</span><input name="title" required maxlength="160" placeholder="書名・版を入力"></label>
+        <div class="pair">
+          <label>著者・出版社<input name="credit" maxlength="160" placeholder="著者名、出版社など"></label>
+          <label>関連する単元<input name="topic" maxlength="80" placeholder="例　変位電流と電磁波"></label>
+        </div>
+        <label>紹介文 <span>掲載時に必須</span><textarea name="note" rows="3" maxlength="500" placeholder="どんな疑問を持つ人に、どの章が役立つかを書きます。"></textarea></label>
+        <label>リンク先の名前 <span>掲載時に必須</span><input name="store" maxlength="60" placeholder="書店名・サービス名"></label>
+        <label>アフィリエイトURL <span>掲載時に必須</span><input name="url" type="url" inputmode="url" spellcheck="false" placeholder="https://"></label>
+        <p class="help">そのまま掲載できる発行済みのURLのみ。HTMLや秘密鍵は入力しないでください。</p>
+        <details id="extra"><summary>提携先の指定文言を追加する</summary>
+          <label>追加の広告表記<textarea name="disclosure" rows="3" maxlength="600" placeholder="提携先が指定する文言があれば、ここに入力"></textarea></label>
+        </details>
+        <label class="switch"><input name="published" type="checkbox">科目ページに掲載する</label>
+        <p class="help">オフなら下書きです。GitHubに保存した内容は下書きも含めて公開ファイルになります。</p>
+        <p class="warning" role="alert" id="error"></p>
+        <div class="actions"><button type="submit" id="save">一覧に追加</button><button id="clear-entry" type="button" class="minor">入力をクリア</button></div>
+      </fieldset>
+    </form>
+    <aside>
+      <section class="preview">
+        <div class="row"><h2>掲載プレビュー</h2><span class="state" id="state">下書き</span></div>
+        <div id="preview"></div>
+        <p class="help">見本のリンクは動作しません。科目ページでは広告の説明に加えて、広告に関する方針へのリンクが付きます。</p>
+      </section>
+      <section class="list">
+        <div class="row"><h2>教材一覧</h2><span id="count"></span></div>
+        <p id="status" role="status">公開中の設定を読み込んでいます…</p>
+        <noscript>編集にはJavaScriptが必要です。</noscript>
+        <ul id="books"></ul>
+      </section>
+      <section id="publish">
+        <h2>サイトに反映する</h2>
+        <p>全科目の設定をコピーし、GitHubで <code>assets/materials.json</code> の全文を置き換えます。差分を確認して <b>Commit changes</b> で保存してください。</p>
+        <div class="actions">
+          <button id="copy" type="button" disabled>設定をコピー</button>
+          <a href="https://github.com/phys-math-lab/NABLA-site/edit/main/assets/materials.json" target="_blank" rel="noopener">GitHubで編集 ↗</a>
+        </div>
+        <p id="result" role="status"></p>
+        <details id="export" hidden><summary>コピーする内容を確認</summary><textarea id="json" readonly rows="10" aria-label="教材一覧のJSON"></textarea></details>
+        <p class="help">この画面だけでは書き込めません。保存にはリポジトリの編集権限が必要です。</p>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
