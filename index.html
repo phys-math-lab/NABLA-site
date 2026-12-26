@@ -35,7 +35,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #5CC0F2;outline-offset:3p
 .skip{position:absolute;left:16px;top:-80px;z-index:20;padding:10px 16px;border-radius: 0;background:#F2F5F8;color:#000000;font-weight:700;text-decoration:none}.skip:focus{top:12px}
 [id]{scroll-margin-top:84px}
 .navlink{color:#E8ECF0;text-decoration:none}.navlink:hover{color:#FFFFFF}
-.js-bh,.js-blackhole,.js-hero-content{will-change:transform}
+.js-hero-content{will-change:transform}
 .go{transition:background-color .2s,color .2s,transform .3s}
 .card:hover .go{transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){.go{transition:none}.card:hover .go{transform:none}}
@@ -61,12 +61,12 @@ NABLA</a>
 </nav>
 </header>
 
-<div class="banner js-banner" style="position: relative; overflow: hidden; height: clamp(420px, 40vw, 540px)">
+<div class="banner js-banner" style="position: relative; overflow: hidden; height: clamp(300px, 27vw, 380px)">
 <div class="js-bh" aria-hidden="true" style="position: absolute; inset: 0; background: #000000 url('assets/img/blackhole.webp') center / cover no-repeat">
 <canvas class="js-blackhole" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-out"></canvas>
 </div>
-<div style="position: absolute; inset: auto 0 0 0; height: 120px; background: linear-gradient(to bottom, rgba(0,0,0,0), #000000)" aria-hidden="true"></div>
-<div class="js-hero-content" style="position: relative; height: 100%; box-sizing: border-box; padding-bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
+<div style="position: absolute; inset: auto 0 0 0; height: 80px; background: linear-gradient(to bottom, rgba(0,0,0,0), #000000)" aria-hidden="true"></div>
+<div class="js-hero-content" style="position: relative; height: 100%; box-sizing: border-box; padding-bottom: 22px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
 <p class="js-tagline" style="margin: 0; padding: 0 20px; text-align: center; font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; font-weight: 600; font-size: clamp(22px, 2.5vw, 32px); letter-spacing: 0.18em; color: #FFFFFF">数式の先にある、本質へ。</p>
 </div>
 </div>
@@ -202,7 +202,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 // opening sequence
 const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
 intro.addLabel('nabla', 0)
-.from('.js-bh', { autoAlpha: 0, scale: 1.06, duration: 1.8, ease: 'power2.out' }, 'nabla');
+.from('.js-bh', { autoAlpha: 0, duration: 1.2, ease: 'power2.out' }, 'nabla');
 const tagline = one('.js-tagline');
 if (tagline && SplitText) {
 const split = SplitText.create(tagline, { type: 'chars' });
@@ -216,7 +216,6 @@ if (se.scrollHeight <= window.innerHeight + 40) return;
 
 // banner drifts away as the page scrolls
 const bannerST = { trigger: '.js-banner', start: 'top top', end: 'bottom top', scrub: true };
-gsap.to('.js-blackhole', { scale: 1.1, yPercent: 8, ease: 'none', scrollTrigger: bannerST });
 gsap.to('.js-hero-content', { yPercent: -22, autoAlpha: 0.15, ease: 'none', scrollTrigger: { ...bannerST } });
 
 // subject cards come in together
