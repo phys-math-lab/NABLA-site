@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微積物理の問題集｜高校物理｜NABLA</title>
+<link rel="icon" href="assets/img/nabla-icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e14;color:#e8ecf0;font:16px/1.95 system-ui,sans-serif}main,header{width:min(92%,900px);margin:auto}header,nav,label{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #32404d}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#f6cf8e}b{letter-spacing:.13em}small,aside{font-size:14px;color:#afbdca}em{font:600 14px system-ui;color:#f6cf8e;letter-spacing:.1em}h1,h2,h3{font-family:"Yu Mincho",serif;line-height:1.5;margin:.4em 0}h1{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}section{display:grid;grid-template-columns:1fr 45%;gap:20px;align-items:center;margin:36px 0}svg{display:block;width:100%}figure{margin:0;background:#020508;padding:12px}input{accent-color:#f6cf8e;flex:1;min-width:80px}nav{gap:10px}nav a{border:1px solid #475666;padding:4px 15px}h2{margin-top:2em;color:#f6cf8e}article{border-top:1px solid #384551;padding:24px 0 32px}summary{cursor:pointer;color:#88d1ef;padding:9px 0}details{border-top:1px solid #25303b}details p{margin:0 0 15px}strong{display:block;background:#111e29;padding:14px;font-weight:500;border-left:2px solid #f6cf8e}mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 1px;vertical-align:middle}footer{padding:30px 0 60px} @media(max-width:700px){section{grid-template-columns:1fr}nav a{padding:4px 10px}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<header><a href="./#physics-b"><b>∇ NABLA</b>　物理学に戻る</a><small>高校物理　/　全12問</small></header>
+<main id="top"><section><div><em>高校物理　／　演習</em><h1>微積物理の問題集</h1><p>ボールが最高点で一瞬止まるとき、加速度もゼロになるだろうか。</p><aside>問1・2の図で時刻を動かし、左の接線の傾きと右の速度を見比べよう。数値はすべて SI 単位で表す。</aside></div>
+<figure><svg viewBox="0 0 320 180" role="img" aria-label="左は位置と時間、右は速度と時間。3秒で位置が最大になり、速度の符号が変わる。"><g stroke="#516272" fill="none"><path d="M22 25V145H155M184 25V145M184 85H316"/><path stroke-dasharray="3 4" d="M85 45V145M247 25V145"/></g><path fill="#45bddc" opacity=".2" d="M184 32V85H247Z"/><path fill="#f08ab0" opacity=".23" d="M247 85H310V138Z"/><g fill="none" stroke-width="2.4"><path stroke="#f6cf8e" d="M22 145Q85 -55 148 145"/><path stroke="#45bddc" d="M184 32L310 138"/></g><g fill="#cbd6df" font-family="Georgia" font-size="13"><text x="18" y="18">x (m)</text><text x="180" y="18">v (m/s)</text><text x="7" y="49">9</text><text x="171" y="36">6</text><text x="161" y="141">−6</text><text x="19" y="161">0</text><text x="82" y="161">3</text><text x="145" y="161">6</text><text x="181" y="161">0</text><text x="244" y="161">3</text><text x="307" y="161">6</text><text x="104" y="175">t (s)</text><text x="265" y="175">t (s)</text></g><path id="tan" stroke="white" stroke-width="1.4"/><g fill="white"><circle id="pos" r="4"/><circle id="vel" r="4"/></g></svg><label>時刻<input type="range" min="0" max="6" step=".1" value="2" id="time"><output id="read"></output></label></figure></section>
+<nav aria-label="分野"><a href="#g0">力学 6</a><a href="#g1">波動 2</a><a href="#g2">熱力学 2</a><a href="#g3">電磁気 2</a></nav>
+<h2 id="g0">力学</h2>
+<article id="q1"><small>問 01　／　基礎</small><h3>折り返す瞬間の加速度</h3><p>位置が \(x=6t-t^2\) で表される。進む向きが変わる時刻と、そのときの位置・加速度を求めよ。</p>
+<details><summary>ヒント</summary><p>位置のグラフに水平な接線が引ける点を探そう。</p></details>
+<details><summary>解答・解説</summary><p>速度は接線の傾きだから \(v=\frac{dx}{dt}=6-2t\)。\(t=3\) の前後で正から負に変わる。このとき \(x=18-9=9\)。さらに \(a=\frac{dv}{dt}=-2\) は一定。</p><strong>3秒後、位置は \(9\,\mathrm m\)、加速度は \(-2\,\mathrm{m/s^2}\)。一瞬止まっても速度は変化し続ける。</strong></details></article>
+
+<article id="q2"><small>問 02　／　基礎</small><h3>変位がゼロでも進んでいる？</h3><p>問1と同じ \(v=6-2t\) の運動について、最初の6秒間の変位と道のりを求めよ。</p>
+<details><summary>ヒント</summary><p>速度が負になる区間で、変位と道のりの符号を考えよう。</p></details>
+<details><summary>解答・解説</summary><p>変位は \(\int_0^6(6-2t)\,dt=[6t-t^2]_0^6=0\)。道のりには速さを使う。3秒で区切ると、往路は \(\int_0^3 v\,dt=9\)、復路は \(-\int_3^6 v\,dt=9\)。</p><strong>変位は \(0\,\mathrm m\)、道のりは \(18\,\mathrm m\)。速度のグラフで、時間軸より下の面積をどう数えるかが違う。</strong></details></article>
+
+<article id="q3"><small>問 03　／　基礎</small><h3>加速度から位置を復元する</h3><p>加速度が \(a=6t\) で変化する。初速度が \(-3\)、初期位置が \(2\) のとき、位置を時刻の関数で表し、最初に静止する位置を求めよ。</p>
+<details><summary>ヒント</summary><p>加速度を積分しただけでは初速度は決まらない。</p></details>
+<details><summary>解答・解説</summary><p>速度の変化は \(\int_0^t6s\,ds=3t^2\)。初速度を足すと \(v=3t^2-3\)。さらに \(x=2+\int_0^t(3s^2-3)\,ds\)。\(t\geq0\) で最初に \(v=0\) となるのは \(t=1\)。</p><strong>\(x=t^3-3t+2\)。1秒後に原点で一瞬静止する。</strong></details></article>
+
+<article id="q4"><small>問 04　／　標準</small><h3>ばねの仕事に半分がつく理由</h3><p>ばね定数 \(k\) のばねを自然長から \(L\) だけゆっくり伸ばす。外力の仕事とばねの仕事を求めよ。</p>
+<details><summary>ヒント</summary><p>途中の伸びを \(x\) とおく。最後の力 \(kL\) が最初から働くわけではない。</p></details>
+<details><summary>解答・解説</summary><p>伸ばす向きを正にとる。つり合いを保つ外力は \(kx\)、ばねの力は \(-kx\)。微小な仕事は \(dW=F\,dx\) なので外力の仕事は \(\int_0^L kx\,dx=\left[\frac{kx^2}{2}\right]_0^L\)。</p><strong>外力は \(\frac{1}{2}kL^2\)、ばねは \(-\frac{1}{2}kL^2\)。力と伸びのグラフで三角形の面積に対応する。</strong></details></article>
+
+<article id="q5"><small>問 05　／　標準</small><h3>単振動の周期を導く</h3><p>水平な摩擦のない床で、質量 \(m\) の物体をばね定数 \(k\) のばねにつなぐ。つり合いから \(A>0\) だけ引いて静かに放す。\(x=A\cos\omega t\) が運動方程式を満たす条件から周期を求めよ。</p>
+<details><summary>ヒント</summary><p>位置を2回微分すると元の位置に比例する。</p></details>
+<details><summary>解答・解説</summary><p>初期条件 \(x(0)=A,\ v(0)=0\) を満たす。微分すると \(v=-A\omega\sin\omega t\)、\(a=-\omega^2x\)。これを \(ma=-kx\) に代入して、すべての時刻で成立するには \(m\omega^2=k\)。</p><strong>位相が \(2\pi\) 進む時間は \(T=\frac{2\pi}{\omega}=2\pi\sqrt{\frac{m}{k}}\)。振幅は周期に影響しない。</strong></details></article>
+
+<article id="q6"><small>問 06　／　発展</small><h3>空気抵抗がある落下</h3><p>下向きを正とする。質量 \(m\) の物体を静かに放すと、重力と速度に比例する抵抗 \(-bv\) が働く。\(b>0\) として \(v(t)\) と終端速度を求めよ。</p>
+<details><summary>ヒント</summary><p>つり合う速度 \(V\) を先に求め、残りの差 \(u=V-v\) に注目しよう。</p></details>
+<details><summary>解答・解説</summary><p>\(m\frac{dv}{dt}=mg-bv\) より \(V=\frac{mg}{b}\)。差は \(\frac{du}{dt}=-\frac{b}{m}u\) を満たす。初期値 \(u(0)=V\) から \(\int_V^{u(t)}\frac{ds}{s}=-\frac{bt}{m}\)。よって \(u=Ve^{-bt/m}\)。</p><strong>\(v(t)=\frac{mg}{b}(1-e^{-bt/m})\)。時間が十分にたつと \(\frac{mg}{b}\) に近づく。</strong></details></article>
+<h2 id="g1">波動</h2>
+<article id="q7"><small>問 07　／　基礎</small><h3>波の速さと媒質の速度</h3><p>右向きに進む波 \(y=A\sin(kx-\omega t)\) で、\(A,k,\omega>0\) とする。山の進む速さと、固定した \(x\) での媒質の上下方向の最大の速さを求めよ。</p>
+<details><summary>ヒント</summary><p>山を追うときは位相を固定し、ひも上の一点を見るときは \(x\) を固定する。</p></details>
+<details><summary>解答・解説</summary><p>同じ山では \(kx-\omega t=\frac{\pi}{2}+2n\pi\) で整数 \(n\) は一定。時間微分して \(k\frac{dx}{dt}=\omega\)。一方、\(x\) を固定して微分すると上下の速度は \(-A\omega\cos(kx-\omega t)\)。</p><strong>山は \(\frac{\omega}{k}\) で進み、媒質の最大の速さは \(A\omega\)。山の頂点では媒質の上下速度はゼロになる。</strong></details></article>
+
+<article id="q8"><small>問 08　／　標準</small><h3>定常波の節と腹</h3><p>長さ \(L\) の弦に \(y=2A\sin\frac{2\pi x}{L}\cos\omega t\) の定常波がある。\(A,\omega>0\) とする。節の位置と、振動の速さの最大値が最も大きい位置を求めよ。</p>
+<details><summary>ヒント</summary><p>各点の速度を求め、時間とともに変わる因子を取り除こう。</p></details>
+<details><summary>解答・解説</summary><p>固定した点の速度は \(-2A\omega\sin\frac{2\pi x}{L}\sin\omega t\)。各点での最大の速さは \(2A\omega\left\vert \sin\frac{2\pi x}{L}\right\vert \)。正弦がゼロなら変位も常にゼロ、絶対値が1なら腹になる。</p><strong>節は \(0,\frac{L}{2},L\)。腹は \(\frac{L}{4},\frac{3L}{4}\) で、最大の速さは \(2A\omega\)。</strong></details></article>
+<h2 id="g2">熱力学</h2>
+<article id="q9"><small>問 09　／　基礎</small><h3>圧力が下がる膨張</h3><p>気体がゆっくり膨張し、体積が \(V_0\) から \(2V_0\) になる間に圧力が \(3p_0\) から \(p_0\) まで体積に対して直線的に下がる。気体が外部にする仕事を求めよ。</p>
+<details><summary>ヒント</summary><p>ピストンの断面積を \(S\)、移動距離を \(dx\) とすると \(dV=S\,dx\)。</p></details>
+<details><summary>解答・解説</summary><p>微小な仕事は \(pS\,dx=p\,dV\)。圧力の傾きは \(-\frac{2p_0}{V_0}\) だから \(p=3p_0-\frac{2p_0}{V_0}(V-V_0)\)。積分すると \(W=3p_0V_0-\frac{p_0}{V_0}V_0^2\)。</p><strong>\(W=2p_0V_0\)。圧力と体積のグラフでは台形の面積になる。</strong></details></article>
+
+<article id="q10"><small>問 10　／　標準</small><h3>等温膨張で現れる対数</h3><p>\(n\) mol の理想気体を絶対温度 \(T\) に保ち、体積を \(V_0\) から \(3V_0\) まで準静的に膨張させる。気体がする仕事と吸収する熱量を求めよ。</p>
+<details><summary>ヒント</summary><p>状態方程式で圧力を体積の関数にする。理想気体の内部エネルギーは温度だけで決まる。</p></details>
+<details><summary>解答・解説</summary><p>\(p=\frac{nRT}{V}\) なので \(W=nRT\int_{V_0}^{3V_0}\frac{dV}{V}=nRT\ln3\)。温度一定より \(\Delta U=0\)。気体がする仕事を正にとれば \(\Delta U=Q-W\)。</p><strong>\(Q=W=nRT\ln3\)。受け取った熱と同じ量のエネルギーが仕事として外へ出る。</strong></details></article>
+<h2 id="g3">電磁気</h2>
+<article id="q11"><small>問 11　／　標準</small><h3>電場から電位を求める</h3><p>真空中の正の点電荷 \(Q\) から距離 \(r\) での外向き電場は \(E=\frac{kQ}{r^2}\)。無限遠を電位ゼロとして電位を求め、正電荷 \(q\) が \(r\) から \(2r\) に移るときの電場の仕事を求めよ。</p>
+<details><summary>ヒント</summary><p>電場の向きに進むと電位は下がる。</p></details>
+<details><summary>解答・解説</summary><p>単位正電荷に電場がする仕事の分だけ電位が下がるので \(dV=-E\,dr\)。よって \(V(r)=\int_r^\infty\frac{kQ}{s^2}\,ds=\frac{kQ}{r}\)。電場の仕事は \(q\{V(r)-V(2r)\}\)。</p><strong>\(V(r)=\frac{kQ}{r}\)、仕事は \(\frac{kQq}{2r}>0\)。位置エネルギーはその分だけ減る。</strong></details></article>
+
+<article id="q12"><small>問 12　／　発展</small><h3>充電電流はなぜ小さくなる？</h3><p>起電力 \(E\) の電池、抵抗 \(R\)、容量 \(C\) の未充電のコンデンサーを直列につなぐ。時刻ゼロでスイッチを閉じた後の電荷 \(q(t)\) と電流 \(I(t)\) を求めよ。</p>
+<details><summary>ヒント</summary><p>抵抗の電圧は \(RI\)、コンデンサーの電圧は \(\frac{q}{C}\)。問6と同じく最終値との差を考える。</p></details>
+<details><summary>解答・解説</summary><p>\(R\frac{dq}{dt}=E-\frac{q}{C}\)。残りの電荷を \(u=CE-q\) とすれば \(\frac{du}{dt}=-\frac{u}{RC}\)。両辺を \(u\) で割って積分すると \(\ln\frac{u}{CE}=-\frac{t}{RC}\)。</p><strong>\(q=CE(1-e^{-t/(RC)})\)、\(I=\frac{dq}{dt}=\frac{E}{R}e^{-t/(RC)}\)。充電が進むほど抵抗にかかる電圧が下がる。</strong></details></article>
+<footer><a href="#top">↑ 分野一覧へ</a>　　 <a href="./#physics-b">NABLAに戻る</a></footer></main>
+<script>
+const byId=id=>document.getElementById(id);
+function draw(){
+ const t=+byId('time').value,v=6-2*t,x=22+21*t,y=145-100*(6*t-t*t)/9;
+ for(const [id,cx,cy] of [['pos',x,y],['vel',x+162,85-53*v/6]]){
+ byId(id).setAttribute('cx',cx);byId(id).setAttribute('cy',cy)}
+ const dx=26/Math.hypot(1,100*v/189),dy=dx*100*v/189;
+ byId('tan').setAttribute('d','M'+(x-dx)+' '+(y+dy)+'L'+(x+dx)+' '+(y-dy));
+ byId('read').textContent=t.toFixed(1)+' s　'+v.toFixed(1)+' m/s'
+}
+byId('time').oninput=draw;draw()
+</script></html>
