@@ -1,10 +1,11 @@
-/* トップのバナー：シュワルツシルト・ブラックホールと、そのまわりを回るガスの円盤（WebGL2）。
+/* トップの最初の画面（2026-12-31 に作り直し）：縮尺は箱 .js-bh の高さ基準（静止画 blackhole-still.webp と同じ構図）、画面の解像度に合わせて最大2倍・約220万画素まで、毎秒24コマ、回転は0.6倍にゆっくり、重くて止めるときは最高画質で1枚描き直す。
+   もとの説明：トップのバナー：シュワルツシルト・ブラックホールと、そのまわりを回るガスの円盤（WebGL2）。
    光の道筋 u(φ)=1/r は u'' + u = (3/2) r_s u^2（r_s = 1）を最初に一度だけ数値積分して表にし、
    毎フレームは「画素ごとの光線が円盤と交わる位置」を表から引いて色を付ける。だから軽い。
    ガスの回転はケプラー則 ω ∝ r^(-3/2)。動きを減らす設定の人には静止画1枚だけを描く。 */
 (function () {
   'use strict';
-  var banner = document.querySelector('.js-banner'), cv = document.querySelector('.js-blackhole');
+  var banner = document.querySelector('.js-bh'), cv = document.querySelector('.js-blackhole');
   if (!banner || !cv) return;
   var gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!gl) return;                                        // 使えない環境では背景の静止画のまま
@@ -121,19 +122,19 @@
   }
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var STEP = 1000 / 30, QUALITY = [1, 0.75, 0.55], q = 0;      // 毎秒30コマ。追いつかない端末では画質を下げ、それでも重ければ止める
+  var STEP = 1000 / 24, QUALITY = [1, 0.75, 0.55], q = 0;      // 毎秒30コマ。追いつかない端末では画質を下げ、それでも重ければ止める
   var W = 0, H = 0, clock = 0, last = 0, raf = 0, visible = true, lost = false, frozen = false, ready = false, slow = 0, count = 0, prev = 0;
   function use(o) {
     var k = cv.width / W, deg = Math.PI / 180, l = o.l;
     gl.useProgram(o.p); gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform1i(l.T, 0); gl.uniform1i(l.G, 1); gl.uniform1i(l.B, 2);
-    gl.uniform2f(l.C, cv.width / 2, cv.height * 0.60); gl.uniform1f(l.unit, Math.max(19.5 / H, 23 / W) / k);
+    gl.uniform2f(l.C, cv.width / 2, cv.height * 0.60); gl.uniform1f(l.unit, 19.5 / H / k);
     gl.uniform1f(l.px, Math.max(k, 1)); gl.uniform1f(l.inc, 6 * deg); gl.uniform1f(l.roll, -4 * deg);
   }
   function size() {
     if (!ready || lost) return;
     W = banner.clientWidth; H = banner.clientHeight; if (!W || !H) return;
-    var k = Math.min(window.devicePixelRatio || 1, 1.5); k = Math.min(k, Math.sqrt(5e5 / (W * H))) * QUALITY[q];
+    var k = Math.min(window.devicePixelRatio || 1, 2); k = Math.min(k, Math.sqrt(2.2e6 / (W * H))) * QUALITY[q];
     var w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
     if (base && cv.width === w && cv.height === h) return;
     cv.width = w; cv.height = h;
@@ -153,10 +154,10 @@
     if (prev) { count++; if (t - prev > 45) slow++; }
     prev = t;
     if (count >= 60) {                                         // 約1〜2秒ごとに、遅れたコマの割合を見る
-      if (slow > 24) { if (q < QUALITY.length - 1) { q++; size(); } else { frozen = true; stop(); return; } }
+      if (slow > 24) { if (q < QUALITY.length - 1) { q++; size(); } else { frozen = true; stop(); q = 0; size(); return; } }
       count = slow = 0;
     }
-    if (!last || t - last >= STEP - 4) { clock += last ? Math.min((t - last) / 1000, 0.1) : 0; last = t; draw(); }
+    if (!last || t - last >= STEP - 4) { clock += last ? Math.min((t - last) / 1000, 0.1) * 0.6 : 0; last = t; draw(); }
     go();
   }
   function go() { if (ready && !raf && visible && !lost && !frozen && !reduce.matches && !document.hidden) raf = requestAnimationFrame(frame); }
